@@ -1202,6 +1202,19 @@
       "path": "skills/knowledge/notes-sync-cli-free",
       "source": "file"
     },
+    "knowledge/notestore-lab-case-review": {
+      "description": "This skill should be used when the user asks to \"review an Apple Notes case root\", \"set up NoteStore Lab MCP\", \"run notes-recovery-mcp\", \"ask one bounded question about a case\", or \"compare two NoteStore Lab case roots\". It teaches install, first-success proof, and bounded case review without turning the repo into a hosted platform.",
+      "domain": "knowledge",
+      "installed_as": "notestore-lab-case-review",
+      "origin": {
+        "note": "scout:notestorelab-case-review",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/notestorelab-case-review",
+        "via": "clawhub"
+      },
+      "path": "skills/knowledge/notestore-lab-case-review",
+      "source": "file"
+    },
     "knowledge/obsidian": {
       "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
       "domain": "knowledge",
@@ -1213,6 +1226,19 @@
         "via": "clawhub"
       },
       "path": "skills/knowledge/obsidian",
+      "source": "file"
+    },
+    "knowledge/obsidian-assistant": {
+      "description": "Obsidian 知识管理专家助手（黑曜石助手）。当用户提到 Obsidian、知识库、笔记、vault、双向链接、标签整理、Dataview 查询、模板、知识图谱、MOC、每日笔记、Inbox 整理、笔记分类、Obsidian 插件配置、知识管理方法论（PARA/Zettelkasten/卡片盒），或者询问如何在 Obsidian 中做某件事时使用此技能。此技能会记录用户的 Obsidian 使用习惯，深入理解其知识库结构与标签逻辑，识别高频操作模式并将其提炼为可复用的模板、宏和配置，持续优化用户的知识管理工作流。",
+      "domain": "knowledge",
+      "installed_as": "obsidian-assistant",
+      "origin": {
+        "note": "scout:obsidian-assistant",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/obsidian-assistant",
+        "via": "clawhub"
+      },
+      "path": "skills/knowledge/obsidian-assistant",
       "source": "file"
     },
     "knowledge/zettelkasten-note-tool": {
