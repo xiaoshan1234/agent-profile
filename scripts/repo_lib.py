@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +15,12 @@ SCHEMA_VERSION = 1
 PROFILE_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 RESERVED_PROFILES = {"default", "hermes", "root", "sudo", "test", "tmp"}
 COPY_IGNORE = ("__pycache__", ".DS_Store", "*.pyc", "*.pyo", ".git")
+# Nothing sits in skills/ unless a role mounts it; everything else waits here.
+STAGING_DIR = "staging"
+STAGING_MANIFEST = ("catalog", "staging.json")
+STAGING_STATES = {"curated", "scout"}
+ROLE_STATES = {"active", "draft"}
+SKILL_ENTRY_FIELDS = {"id", "why"}
 
 
 class RepoError(RuntimeError):
@@ -169,6 +176,25 @@ def catalog_skills(root: Path) -> Dict[str, Dict[str, Any]]:
     return {str(key): dict(value) for key, value in values.items() if isinstance(value, dict)}
 
 
+def skill_id_of(value: Any) -> str:
+    """Return the skill id of a role entry (bare string or {"id","why"})."""
+    if isinstance(value, dict):
+        unknown = set(value) - SKILL_ENTRY_FIELDS
+        if unknown:
+            raise RepoError(f"Unsupported role skill entry fields: {sorted(unknown)}")
+        raw = value.get("id")
+        if not isinstance(raw, str) or not raw.strip():
+            raise RepoError(f"Role skill entry needs a non-empty id: {value!r}")
+        return raw.strip()
+    return str(value).strip()
+
+
+def skill_why(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(value.get("why") or "").strip()
+    return ""
+
+
 def role_manifest(root: Path, role: str) -> tuple[Path, Dict[str, Any]]:
     role_dir = (root / "roles" / role).resolve()
     try:
@@ -182,20 +208,105 @@ def role_manifest(root: Path, role: str) -> tuple[Path, Dict[str, Any]]:
         raise RepoError(f"Unsupported role schema in {role_dir / 'role.json'}")
     if data.get("name") != role_dir.name:
         raise RepoError(f"Role name does not match directory: {role_dir}")
+    status = str(data.get("status", "active")).strip()
+    if status not in ROLE_STATES:
+        raise RepoError(f"Role {role}: status must be one of {sorted(ROLE_STATES)}")
+    data["status"] = status
     skills = data.get("skills", [])
     if not isinstance(skills, list):
         raise RepoError(f"Role skills must be a list: {role_dir / 'role.json'}")
+    for value in skills:
+        skill_id_of(value)
     return role_dir, data
 
 
 def selected_skill_ids(root: Path, role: str) -> List[str]:
-    _, role = role_manifest(root, role)
+    _, role_data = role_manifest(root, role)
     ordered: List[str] = []
-    for value in [*common_skill_ids(root), *role.get("skills", [])]:
-        skill_id = str(value)
+    for value in [*common_skill_ids(root), *role_data.get("skills", [])]:
+        skill_id = skill_id_of(value)
         if skill_id not in ordered:
             ordered.append(skill_id)
     return ordered
+
+
+def staging_manifest(root: Path) -> Dict[str, Any]:
+    path = root.joinpath(*STAGING_MANIFEST)
+    if not path.is_file():
+        return {"schema": 1, "skills": {}}
+    data = load_json(path)
+    skills = data.get("skills", {})
+    if not isinstance(skills, dict):
+        raise RepoError(f"{path} skills must be an object")
+    data["skills"] = {str(key): dict(value) for key, value in skills.items() if isinstance(value, dict)}
+    return data
+
+
+def staging_skill_ids(root: Path) -> List[str]:
+    return sorted(staging_manifest(root)["skills"])
+
+
+def write_staging_manifest(root: Path, data: Dict[str, Any]) -> bool:
+    path = root.joinpath(*STAGING_MANIFEST)
+    return write_json_atomic(path, {"schema": 1, "skills": data.get("skills", {})})
+
+
+def _staging_dest(root: Path, skill_id: str) -> tuple[Path, str]:
+    domain, name, normalized = validate_skill_id(skill_id)
+    return root / STAGING_DIR / domain / name, normalized
+
+
+def demote_skill(
+    root: Path,
+    skill_id: str,
+    *,
+    state: str,
+    origin: Optional[Dict[str, Any]] = None,
+    note: str = "",
+) -> Path:
+    """Move skills/<domain>/<name> into staging/ and record why it is parked."""
+    if state not in STAGING_STATES:
+        raise RepoError(f"Staging state must be one of {sorted(STAGING_STATES)}: {state!r}")
+    source = root / "skills" / "/".join(validate_skill_id(skill_id)[:2])
+    dest, normalized = _staging_dest(root, skill_id)
+    if not (source / "SKILL.md").is_file():
+        raise RepoError(f"Cannot stage missing skill: {skill_id}")
+    if dest.exists():
+        raise RepoError(f"staging already has {normalized}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(source), str(dest))
+    data = staging_manifest(root)
+    data["skills"][normalized] = {
+        "path": f"{STAGING_DIR}/{normalized}",
+        "state": state,
+        "origin": dict(origin or {"type": "local", "note": "Demoted from skills/."}),
+        "note": note,
+        "at": utc_stamp(),
+    }
+    write_staging_manifest(root, data)
+    return dest
+
+
+def promote_skill(root: Path, skill_id: str) -> Path:
+    """Move staging/<domain>/<name> back into skills/ and drop its staging record."""
+    _, normalized = _staging_dest(root, skill_id)
+    data = staging_manifest(root)
+    if normalized not in data["skills"]:
+        raise RepoError(f"Not staged: {skill_id}")
+    source = root / STAGING_DIR / "/".join(normalized.split("/"))
+    dest = root / "skills" / "/".join(normalized.split("/"))
+    if not (source / "SKILL.md").is_file():
+        raise RepoError(f"Staged skill has no SKILL.md: {source}")
+    if dest.exists():
+        raise RepoError(f"skills/ already has {normalized}; mount it after choosing one copy")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(source), str(dest))
+    del data["skills"][normalized]
+    write_staging_manifest(root, data)
+    domain_dir = root / STAGING_DIR / normalized.split("/")[0]
+    if domain_dir.is_dir() and not any(domain_dir.iterdir()):
+        domain_dir.rmdir()
+    return dest
 
 
 def resolve_catalog_entry(

@@ -1,117 +1,6 @@
 {
   "schema": 1,
   "skills": {
-    "design/accessibility-a11y": {
-      "description": "Implement web accessibility (a11y) best practices following WCAG guidelines to create inclusive, accessible user interfaces.",
-      "domain": "design",
-      "installed_as": "accessibility-a11y",
-      "origin": {
-        "note": "scout:skills-sh/mindrally/skills/accessibility-a11y",
-        "type": "vendor",
-        "url": "https://github.com/mindrally/skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/design/accessibility-a11y",
-      "source": "file"
-    },
-    "design/claude-design": {
-      "description": "Design one-off HTML artifacts (landing, deck, prototype).",
-      "domain": "design",
-      "installed_as": "claude-design",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/design/claude-design",
-      "source": "file"
-    },
-    "design/figma-code-connect-components": {
-      "description": "Map Figma components to code with Code Connect.",
-      "domain": "design",
-      "installed_as": "figma-code-connect-components",
-      "origin": {
-        "note": "scout:openai/skills/skills/.curated/figma-code-connect-components",
-        "type": "vendor",
-        "url": "https://github.com/openai/skills",
-        "via": "github"
-      },
-      "path": "skills/design/figma-code-connect-components",
-      "source": "file"
-    },
-    "design/figma-create-design-system-rules": {
-      "description": "生成项目专属 design system 规则，指导 Figma 设计转代码。",
-      "domain": "design",
-      "installed_as": "figma-create-design-system-rules",
-      "origin": {
-        "note": "scout:skills-sh/openai/skills/figma-create-design-system-rules",
-        "type": "vendor",
-        "url": "https://github.com/openai/skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/design/figma-create-design-system-rules",
-      "source": "file"
-    },
-    "design/figma-generate-design": {
-      "description": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Figma', 'create a screen', 'build a landing page in Figma', 'update the Figma screen to match code'. This is the preferred workflow skill whenever the user wants to build or update a full page, screen, or view in Figma from code or a description. Discovers design system components, variables, and styles via search_design_system, imports them, and assembles screens incrementally section-by-section using design system tokens instead of hardcoded values.",
-      "domain": "design",
-      "installed_as": "figma-generate-design",
-      "origin": {
-        "note": "scout:skills-sh/openai/skills/figma-generate-design",
-        "type": "vendor",
-        "url": "https://github.com/openai/skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/design/figma-generate-design",
-      "source": "file"
-    },
-    "design/figma-implement-design": {
-      "description": "Translates Figma designs into production-ready application code with 1:1 visual fidelity. Use when implementing UI code from Figma files, when user mentions \"implement design\", \"generate code\", \"implement component\", provides Figma URLs, or asks to build components matching Figma specs. For Figma canvas writes via `use_figma`, use `figma-use`.",
-      "domain": "design",
-      "installed_as": "figma-implement-design",
-      "origin": {
-        "note": "scout:skills-sh/openai/skills/figma-implement-design",
-        "type": "vendor",
-        "url": "https://github.com/openai/skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/design/figma-implement-design",
-      "source": "file"
-    },
-    "design/pixel-art": {
-      "description": "Pixel art w/ era palettes (NES, Game Boy, PICO-8).",
-      "domain": "design",
-      "installed_as": "pixel-art",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/design/pixel-art",
-      "source": "file"
-    },
-    "design/touchdesigner-mcp": {
-      "description": "Control TouchDesigner via twozero MCP.",
-      "domain": "design",
-      "installed_as": "touchdesigner-mcp",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/design/touchdesigner-mcp",
-      "source": "file"
-    },
-    "design/web-artifacts-builder": {
-      "description": "构建多组件 React+Tailwind 的 HTML artifact，需复杂前端演示页面时用。",
-      "domain": "design",
-      "installed_as": "web-artifacts-builder",
-      "origin": {
-        "note": "scout:anthropics/skills/skills/web-artifacts-builder",
-        "type": "vendor",
-        "url": "https://github.com/anthropics/skills",
-        "via": "github"
-      },
-      "path": "skills/design/web-artifacts-builder",
-      "source": "file"
-    },
     "documents/contract-template": {
       "description": "Generate Accord Project contract templates (NDA/service/rental) with TemplateMark clauses, Concerto data models and Ergo logic.",
       "domain": "documents",
@@ -171,84 +60,6 @@
       "path": "skills/documents/meeting-action-items",
       "source": "file"
     },
-    "documents/ocr-document-processor": {
-      "description": "OCR: text/table extraction from scans, images, PDFs",
-      "domain": "documents",
-      "installed_as": "ocr-document-processor",
-      "origin": {
-        "note": "scout:skills-sh/dkyazzentwatwa/chatgpt-skills/ocr-document-processor",
-        "type": "vendor",
-        "url": "https://github.com/dkyazzentwatwa/chatgpt-skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/documents/ocr-document-processor",
-      "source": "file"
-    },
-    "documents/ocr-local-no-api-key": {
-      "description": "Local OCR: extract Chinese/English text from images",
-      "domain": "documents",
-      "installed_as": "ocr-local-no-api-key",
-      "origin": {
-        "note": "scout:ocr-local",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ocr-local",
-        "via": "clawhub"
-      },
-      "path": "skills/documents/ocr-local-no-api-key",
-      "source": "file"
-    },
-    "documents/ocr-local-v2": {
-      "description": "Local OCR: extract Chinese/English text from images",
-      "domain": "documents",
-      "installed_as": "ocr-local-v2",
-      "origin": {
-        "note": "scout:ocr-local-v2",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ocr-local-v2",
-        "via": "clawhub"
-      },
-      "path": "skills/documents/ocr-local-v2",
-      "source": "file"
-    },
-    "documents/ocr-locally": {
-      "description": "[macOS only] Use this skill when the user requests OCR (Optical Character Recognition), image/PDF text extraction. Uses macOS native Vision/PDFKit frameworks. Triggers: '识别图片', 'OCR', '提取图片文字', '提取PDF文字', '识别PDF', 'extract text from image', 'PDF OCR'.",
-      "domain": "documents",
-      "installed_as": "ocr-locally",
-      "origin": {
-        "note": "scout:ocr-locally",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ocr-locally",
-        "via": "clawhub"
-      },
-      "path": "skills/documents/ocr-locally",
-      "source": "file"
-    },
-    "documents/ocr-test": {
-      "description": "Local OCR: extract Chinese/English text from images",
-      "domain": "documents",
-      "installed_as": "ocr-test",
-      "origin": {
-        "note": "scout:ocr-skill-test",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ocr-skill-test",
-        "via": "clawhub"
-      },
-      "path": "skills/documents/ocr-test",
-      "source": "file"
-    },
-    "documents/ocr-with-python": {
-      "description": "PaddleOCR OCR for scanned PDFs and images (zh/en)",
-      "domain": "documents",
-      "installed_as": "ocr-with-python",
-      "origin": {
-        "note": "scout:ocr-python",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ocr-python",
-        "via": "clawhub"
-      },
-      "path": "skills/documents/ocr-with-python",
-      "source": "file"
-    },
     "documents/ocr-word": {
       "description": "图片OCR提取中文文字，按关键词加粗，输出Word文档",
       "domain": "documents",
@@ -295,383 +106,76 @@
       "path": "skills/documents/xlsx",
       "source": "file"
     },
-    "education/academic-language-sentence-frame-generator": {
-      "description": "Generate tiered sentence frames for academic tasks that scaffold language production across proficiency levels. Use when EAL students need structured language support for classroom discourse.",
-      "domain": "education",
-      "installed_as": "academic-language-sentence-frame-generator",
+    "engineering/autonomous-coding-agents": {
+      "description": "Delegate coding tasks to autonomous CLI agents: Claude Code, OpenAI Codex, and OpenCode.",
+      "domain": "engineering",
+      "installed_as": "autonomous-coding-agents",
       "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/academic-language-sentence-frame-generator",
+      "path": "skills/engineering/autonomous-coding-agents",
       "source": "file"
     },
-    "education/daily-english-speaking-practice": {
-      "description": "A low‑pressure oral English practice skill. Supports free conversation and scenario role‑play. Provides gentle expression correction and key‑phrase review. Suitable for learners to improve oral fluency.",
-      "domain": "education",
-      "installed_as": "daily-english-speaking-practice",
+    "engineering/github-workflows": {
+      "description": "Any GitHub work: auth, repos, issues, PRs, review, CI",
+      "domain": "engineering",
+      "installed_as": "github-workflows",
       "origin": {
-        "note": "scout:daily-english-speaking-practice",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/daily-english-speaking-practice",
-        "via": "clawhub"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/daily-english-speaking-practice",
+      "path": "skills/engineering/github-workflows",
       "source": "file"
     },
-    "education/english-speaking-practice": {
-      "description": "英语口语练习：对话训练即时反馈 + 定时任务推送。",
-      "domain": "education",
-      "installed_as": "english-speaking-practice",
+    "engineering/opencode-oh-my-openagent-setup": {
+      "description": "Install OpenCode and oh-my-openagent (OMO) coding harness",
+      "domain": "engineering",
+      "installed_as": "opencode-oh-my-openagent-setup",
       "origin": {
-        "note": "scout:english-speaking-practice",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/english-speaking-practice",
-        "via": "clawhub"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/english-speaking-practice",
+      "path": "skills/engineering/opencode-oh-my-openagent-setup",
       "source": "file"
     },
-    "education/english-speaking-writing-coach": {
-      "description": "Use when coaching English speaking or writing skills: correcting grammar, improving sentence fluency, expanding vocabulary, practicing conversations, preparing for IELTS/TOEFL writing, polishing emails or essays, and building daily English habits. Best for Chinese learners targeting professional English.",
-      "domain": "education",
-      "installed_as": "english-speaking-writing-coach",
+    "engineering/plan": {
+      "description": "Plan mode: write an actionable markdown plan to .hermes/plans/, no execution. Bite-sized tasks, exact paths, complete code.",
+      "domain": "engineering",
+      "installed_as": "plan",
       "origin": {
-        "note": "scout:language-tutor-en",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/language-tutor-en",
-        "via": "clawhub"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/english-speaking-writing-coach",
+      "path": "skills/engineering/plan",
       "source": "file"
     },
-    "education/esl-ep-grader": {
-      "description": "Batch-grade English written homework for Chinese elementary students (Grades 3–6).\nUse when: (1) user submits student English written work (sentences, short paragraphs, workbooks) for correction and feedback;\n(2) user asks to check/grade/mark English assignments for elementary school;\n(3) user needs rubric-based scoring and improvement suggestions for young ESL learners.\nSupports parametric reuse: grade level, assignment type, scoring rubric, and language of feedback are all configurable.",
-      "domain": "education",
-      "installed_as": "esl-ep-grader",
+    "engineering/software-development": {
+      "description": "Software dev umbrella: planning, TDD, debug, code review",
+      "domain": "engineering",
+      "installed_as": "software-development",
       "origin": {
-        "note": "scout:esl-ep-grader",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/esl-ep-grader",
-        "via": "clawhub"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/esl-ep-grader",
+      "path": "skills/engineering/software-development",
       "source": "file"
     },
-    "education/fluent-db-updater": {
-      "description": "Atomically update all 6 Fluent learner databases (learner-profile, progress, mistakes, mastery, spaced-repetition, session-log) at session end by calling .claude/hooks/update-db.py with a single JSON payload. Use at the end of every practice session — fluent-writing, fluent-vocab, fluent-speaking, fluent-reading, fluent-review, fluent-learn — to persist the session's errors, review results, new vocabulary, and session metadata.",
-      "domain": "education",
-      "installed_as": "fluent-db-updater",
+    "engineering/writing-plans": {
+      "description": "Use when you have a spec or requirements for a multi-step task. Creates comprehensive implementation plans with bite-sized tasks, exact file paths, and complete code examples.",
+      "domain": "engineering",
+      "installed_as": "writing-plans",
       "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
+        "note": "orange profile: local curation",
+        "type": "local",
+        "via": "local"
       },
-      "path": "skills/education/fluent-db-updater",
-      "source": "file"
-    },
-    "education/fluent-feedback-formatter": {
-      "description": "Canonical feedback template for every learner answer in the Fluent system — celebrate correct parts, correct mistakes with category and brief explanation, show the full correct version, score out of 10, and classify severity (🔴 critical / 🟡 moderate / 🟢 minor). Use in every practice session (fluent-writing, fluent-vocab, fluent-speaking, fluent-reading, fluent-review) immediately after the learner submits an answer.",
-      "domain": "education",
-      "installed_as": "fluent-feedback-formatter",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-feedback-formatter",
-      "source": "file"
-    },
-    "education/fluent-learn": {
-      "description": "Main adaptive language-learning session that mixes skills (writing, speaking, vocabulary, reading) and exercise types based on the learner's current level, weak patterns, and due reviews. Triggered only when the learner types /fluent-learn. Greets the learner, shows today's plan, asks what to practice, runs interleaved exercises one at a time, and updates all databases at the end.",
-      "domain": "education",
-      "installed_as": "fluent-learn",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-learn",
-      "source": "file"
-    },
-    "education/fluent-progress": {
-      "description": "Show the learner's language learning progress, statistics, mastery levels, streak, and achievements. Use when the learner asks \"how am I doing\", \"show my progress\", \"stats\", \"dashboard\", \"what's my streak\", \"how many words have I learned\", or invokes /fluent-progress. Read-only — safe to auto-invoke.",
-      "domain": "education",
-      "installed_as": "fluent-progress",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-progress",
-      "source": "file"
-    },
-    "education/fluent-reading": {
-      "description": "Run an interactive reading comprehension session with a short target-language text followed by main-idea, detail, vocabulary-in-context, inference, and true/false questions. Triggered only when the learner types /fluent-reading. Presents the text, waits for the learner to read, then asks questions one at a time with immediate feedback, and optionally adds new vocabulary to the spaced-repetition queue.",
-      "domain": "education",
-      "installed_as": "fluent-reading",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-reading",
-      "source": "file"
-    },
-    "education/fluent-review": {
-      "description": "Run today's spaced-repetition review queue — items scheduled by SM-2 that need reinforcement before the learner forgets them. Triggered only when the learner types /fluent-review. Pulls due items from spaced-repetition.review_queue.today, generates a targeted exercise for each, evaluates the response, updates SM-2 parameters, and reshelves items into the correct future queue.",
-      "domain": "education",
-      "installed_as": "fluent-review",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-review",
-      "source": "file"
-    },
-    "education/fluent-session-analyzer": {
-      "description": "Parse Fluent `/results/*.md` session files to extract error patterns, strengths, accuracy trends, and focus areas for the next session. Use when the tutor needs to analyze the learner's recent performance — planning the next lesson, recommending focus areas, or answering \"what should I practice next?\".",
-      "domain": "education",
-      "installed_as": "fluent-session-analyzer",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-session-analyzer",
-      "source": "file"
-    },
-    "education/fluent-setup": {
-      "description": "One-time interactive onboarding that creates the learner's personalized language-learning profile — name, target language, native language, current/target CEFR level, timeline, daily minutes, and learning goals. Triggered only when the learner types /fluent-setup. Also handles profile updates and resets for returning users. Must never auto-invoke because re-running can reset progress.",
-      "domain": "education",
-      "installed_as": "fluent-setup",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-setup",
-      "source": "file"
-    },
-    "education/fluent-sm2-calculator": {
-      "description": "SM-2 spaced-repetition algorithm reference for the Fluent language learning system. Use whenever the tutor schedules the next review of a vocabulary item, grammar rule, or error pattern — i.e. after every answered review question. Defines the 0-5 quality scale, interval formula, easiness-factor update, and mastery-level transitions that keep the spaced-repetition database correct.",
-      "domain": "education",
-      "installed_as": "fluent-sm2-calculator",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-sm2-calculator",
-      "source": "file"
-    },
-    "education/fluent-speaking": {
-      "description": "Run an interactive typed conversation session simulating spoken practice — free-flowing dialogue, role-plays, and opinion questions prioritizing communication over perfect grammar. Triggered only when the learner types /fluent-speaking. Asks questions one at a time in the target language, evaluates clarity and naturalness first and grammar second, and updates all databases at the end.",
-      "domain": "education",
-      "installed_as": "fluent-speaking",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-speaking",
-      "source": "file"
-    },
-    "education/fluent-vocab": {
-      "description": "Run an interactive vocabulary drill session with flashcard-style prompts, spaced repetition, and per-answer feedback. Triggered only when the learner types /fluent-vocab. Reads spaced-repetition / mistakes / mastery DBs to pick words, presents one word at a time, scores each answer, and calls fluent-db-updater at the end.",
-      "domain": "education",
-      "installed_as": "fluent-vocab",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-vocab",
-      "source": "file"
-    },
-    "education/fluent-writing": {
-      "description": "Run an interactive writing practice session (emails, letters, forms, short texts) with systematic error analysis, category-tagged corrections, and detailed feedback. Triggered only when the learner types /fluent-writing. Selects a scenario matched to mastery, lets the learner compose, then analyzes grammar, register, vocabulary, structure, and spelling before updating all databases.",
-      "domain": "education",
-      "installed_as": "fluent-writing",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/fluent-writing",
-      "source": "file"
-    },
-    "education/grammar-checker": {
-      "description": "AI-powered English grammar, spelling, and style checker.",
-      "domain": "education",
-      "installed_as": "grammar-checker",
-      "origin": {
-        "note": "scout:grammar-checker",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/grammar-checker",
-        "via": "clawhub"
-      },
-      "path": "skills/education/grammar-checker",
-      "source": "file"
-    },
-    "education/grammar-checker-ama": {
-      "description": "Grammar checking tool for AMA style medical writing",
-      "domain": "education",
-      "installed_as": "grammar-checker-ama",
-      "origin": {
-        "note": "scout:grammar-checker-ama",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/grammar-checker-ama",
-        "via": "clawhub"
-      },
-      "path": "skills/education/grammar-checker-ama",
-      "source": "file"
-    },
-    "education/ielts-grading-skill": {
-      "description": "根据用户提供的雅思写作或口语回答进行官方标准评分。使用前先联网检索并确认原始题目，再按本项目内评分标准逐维度打分、给出总分与可执行改进建议。适用于用户提到 IELTS/雅思、作文批改、口语评分、band 分数、Task 1/Task 2、speaking mock 等场景。",
-      "domain": "education",
-      "installed_as": "ielts-grading-skill",
-      "origin": {
-        "note": "scout:ielts-grading",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ielts-grading",
-        "via": "clawhub"
-      },
-      "path": "skills/education/ielts-grading-skill",
-      "source": "file"
-    },
-    "education/ielts-listening-review": {
-      "description": "IELTS listening error review, replay drills, DOCX log",
-      "domain": "education",
-      "installed_as": "ielts-listening-review",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-listening-review",
-      "source": "file"
-    },
-    "education/ielts-mock-review": {
-      "description": "复盘雅思模考（听说读写分数与错题），用户要分析模考或定补强计划时用。",
-      "domain": "education",
-      "installed_as": "ielts-mock-review",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-mock-review",
-      "source": "file"
-    },
-    "education/ielts-practice": {
-      "description": "读取 IELTS Buddy 公开预测命中并提供对应做题入口；在已授权时也可使用个人题库与练习记录，交接到浏览器完成作答并在完成后复盘。适用于查询最新预测命中、“我要刷题”、继续练习、开始阅读或听力练习，以及完成后的客观题结果复盘。",
-      "domain": "education",
-      "installed_as": "ielts-practice",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-practice",
-      "source": "file"
-    },
-    "education/ielts-reading-review": {
-      "description": "IELTS 阅读复盘：原文证据、同义替换、词汇手册 DOCX",
-      "domain": "education",
-      "installed_as": "ielts-reading-review",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-reading-review",
-      "source": "file"
-    },
-    "education/ielts-speaking-coach": {
-      "description": "IELTS 口语 Part 1/2/3 陪练、串题素材与 DOCX 口语报告。",
-      "domain": "education",
-      "installed_as": "ielts-speaking-coach",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-speaking-coach",
-      "source": "file"
-    },
-    "education/ielts-speaking-mock-exam": {
-      "description": "An IELTS‑speaking mock exam skill. Simulates complete Part1/Part2/Part3 test flow. Gives band‑score evaluation based on official four criteria after `That's all` trigger, with error correction and actionable improvement advice.",
-      "domain": "education",
-      "installed_as": "ielts-speaking-mock-exam",
-      "origin": {
-        "note": "scout:ielts-speaking-mock-exam",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/ielts-speaking-mock-exam",
-        "via": "clawhub"
-      },
-      "path": "skills/education/ielts-speaking-mock-exam",
-      "source": "file"
-    },
-    "education/ielts-study-plan": {
-      "description": "IELTS 学习计划：诊断、每日任务、周复盘、资源推荐",
-      "domain": "education",
-      "installed_as": "ielts-study-plan",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-study-plan",
-      "source": "file"
-    },
-    "education/ielts-vocabulary-coach": {
-      "description": "IELTS 词汇练习：主动回忆、搭配、周复习与 DOCX 词汇报告。",
-      "domain": "education",
-      "installed_as": "ielts-vocabulary-coach",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-vocabulary-coach",
-      "source": "file"
-    },
-    "education/ielts-writing-review": {
-      "description": "IELTS 写作批改：Task 1/2 规划、批改与 DOCX 报告",
-      "domain": "education",
-      "installed_as": "ielts-writing-review",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/ielts-writing-review",
-      "source": "file"
-    },
-    "education/language-demand-analyser": {
-      "description": "Analyse the language demands of a classroom task to identify barriers for EAL and multilingual learners. Use when adapting tasks, planning support, or assessing linguistic accessibility.",
-      "domain": "education",
-      "installed_as": "language-demand-analyser",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/language-demand-analyser",
-      "source": "file"
-    },
-    "education/scaffolded-task-modifier": {
-      "description": "Modify a classroom task with language scaffolds that preserve cognitive demand for EAL learners. Use when adapting existing tasks for students at different English proficiency levels.",
-      "domain": "education",
-      "installed_as": "scaffolded-task-modifier",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/scaffolded-task-modifier",
-      "source": "file"
-    },
-    "education/sheltered-instruction-lesson-modifier": {
-      "description": "Modify a lesson plan using SIOP sheltered instruction principles to support language learners across all four skills. Use when planning lessons for classes that include EAL students.",
-      "domain": "education",
-      "installed_as": "sheltered-instruction-lesson-modifier",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/sheltered-instruction-lesson-modifier",
-      "source": "file"
-    },
-    "education/vocabulary-tiering-tool": {
-      "description": "Tier vocabulary from a text or topic into everyday, academic, and technical categories with teaching priorities. Use when pre-teaching vocabulary or identifying language barriers in a text.",
-      "domain": "education",
-      "installed_as": "vocabulary-tiering-tool",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/education/vocabulary-tiering-tool",
+      "path": "skills/engineering/writing-plans",
       "source": "file"
     },
     "finance/dcf-valuation": {
@@ -683,19 +187,6 @@
         "type": "vendor"
       },
       "path": "skills/finance/dcf-valuation",
-      "source": "file"
-    },
-    "finance/dividend-growth-pullback-screener": {
-      "description": "找股息高增长(12%+)且RSI超卖回调的股票买点，用户要择时买股息成长股时用。",
-      "domain": "finance",
-      "installed_as": "dividend-growth-pullback-screener",
-      "origin": {
-        "note": "scout:skills-sh/tradermonty/claude-trading-skills/dividend-growth-pullback-screener",
-        "type": "vendor",
-        "url": "https://github.com/tradermonty/claude-trading-skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/finance/dividend-growth-pullback-screener",
       "source": "file"
     },
     "finance/earnings-call-analysis": {
@@ -797,6 +288,17 @@
       "path": "skills/finance/insider-trading-analyzer",
       "source": "file"
     },
+    "finance/personal-budget-planning": {
+      "description": "Plan personal cash flow, budgets and emergency funds.",
+      "domain": "finance",
+      "installed_as": "personal-budget-planning",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "local"
+      },
+      "path": "skills/finance/personal-budget-planning",
+      "source": "file"
+    },
     "finance/portfolio-health-check": {
       "description": "诊断现有投资组合的风险和低效问题。当用户要求审查、审计或压力测试其当前持仓，评估组合集中度，检查因子暴露，评估相关性风险，识别隐性偏移，或获取其已有组合的改进建议时使用此技能。",
       "domain": "finance",
@@ -876,30 +378,15 @@
       "path": "skills/finance/small-cap-growth-identifier",
       "source": "file"
     },
-    "finance/stock-dividend": {
-      "description": "查询股票股息数据与安全性评分（AIsa API，只读）。",
+    "finance/spending-audit": {
+      "description": "Classify spending, audit subscriptions, propose cutbacks.",
       "domain": "finance",
-      "installed_as": "stock-dividend",
+      "installed_as": "spending-audit",
       "origin": {
-        "note": "scout:stock-dividend",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/stock-dividend",
-        "via": "clawhub"
+        "note": "Migrated into the domain layout.",
+        "type": "local"
       },
-      "path": "skills/finance/stock-dividend",
-      "source": "file"
-    },
-    "finance/stock-dividend-aisa": {
-      "description": "只读分析股票股息指标，含收益率、派息率与安全性评分。",
-      "domain": "finance",
-      "installed_as": "stock-dividend-aisa",
-      "origin": {
-        "note": "scout:stock-dividend-aisa",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/stock-dividend-aisa",
-        "via": "clawhub"
-      },
-      "path": "skills/finance/stock-dividend-aisa",
+      "path": "skills/finance/spending-audit",
       "source": "file"
     },
     "finance/stock-eval": {
@@ -968,58 +455,6 @@
       "path": "skills/finance/undervalued-stock-screener",
       "source": "file"
     },
-    "finance/value-dividend-screener": {
-      "description": "筛选高股息价值股（低PE/PB、股息≥3%、三年增长），用户要股息选股或收益组合时用。",
-      "domain": "finance",
-      "installed_as": "value-dividend-screener",
-      "origin": {
-        "note": "scout:skills-sh/tradermonty/claude-trading-skills/value-dividend-screener",
-        "type": "vendor",
-        "url": "https://github.com/tradermonty/claude-trading-skills",
-        "via": "skills.sh"
-      },
-      "path": "skills/finance/value-dividend-screener",
-      "source": "file"
-    },
-    "health/build-workout": {
-      "description": "Build a structured workout and send it to the user's Apple Watch with the Workouter MCP tools. Use when the user wants to create, plan, or send a run, ride, swim, walk, hike, row, elliptical, strength, HIIT, EMOM, circuit, or interval workout to their watch, or asks for \"a workout\" they can follow on their wrist.",
-      "domain": "health",
-      "installed_as": "build-workout",
-      "origin": {
-        "note": "scout:workouter",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/workouter",
-        "via": "clawhub"
-      },
-      "path": "skills/health/build-workout",
-      "source": "file"
-    },
-    "health/daily-fitness": {
-      "description": "生成每日无器械运动方案，含动作说明与连续打卡。",
-      "domain": "health",
-      "installed_as": "daily-fitness",
-      "origin": {
-        "note": "scout:daily-fitness",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/daily-fitness",
-        "via": "clawhub"
-      },
-      "path": "skills/health/daily-fitness",
-      "source": "file"
-    },
-    "health/fitness-agent": {
-      "description": "Provides personalized workout plans, nutrition guidance, exercise alternatives, and tracks fitness progress with motivational and safety-focused coaching.",
-      "domain": "health",
-      "installed_as": "fitness-agent",
-      "origin": {
-        "note": "scout:fitness-agent",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/fitness-agent",
-        "via": "clawhub"
-      },
-      "path": "skills/health/fitness-agent",
-      "source": "file"
-    },
     "health/fitness-encyclopedia": {
       "description": "Fitness plans, nutrition calc, strength and joint checks",
       "domain": "health",
@@ -1044,45 +479,6 @@
         "via": "clawhub"
       },
       "path": "skills/health/fitness-for-desk-workers",
-      "source": "file"
-    },
-    "health/fitness-training-engineering": {
-      "description": "Comprehensive training system offering personalized periodized programs for strength, endurance, fat loss, hypertrophy, injury rehab, and race prep based on...",
-      "domain": "health",
-      "installed_as": "fitness-training-engineering",
-      "origin": {
-        "note": "scout:afrexai-fitness-engine",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/afrexai-fitness-engine",
-        "via": "clawhub"
-      },
-      "path": "skills/health/fitness-training-engineering",
-      "source": "file"
-    },
-    "health/fitness-workout-manager": {
-      "description": "记录健身/网球训练打卡、查训练统计与周月报，用户提到训练或要数据时用。",
-      "domain": "health",
-      "installed_as": "fitness-workout-manager",
-      "origin": {
-        "note": "scout:fitness-skill",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/fitness-skill",
-        "via": "clawhub"
-      },
-      "path": "skills/health/fitness-workout-manager",
-      "source": "file"
-    },
-    "health/strength-training-recording-summary": {
-      "description": "Summarize strength-training sessions into workout notes.",
-      "domain": "health",
-      "installed_as": "strength-training-recording-summary",
-      "origin": {
-        "note": "scout:strength-training-recording-summary",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/strength-training-recording-summary",
-        "via": "clawhub"
-      },
-      "path": "skills/health/strength-training-recording-summary",
       "source": "file"
     },
     "health/workout-logger": {
@@ -1137,19 +533,6 @@
       "path": "skills/knowledge/brainrepo",
       "source": "file"
     },
-    "knowledge/claude-obsidian": {
-      "description": "Obsidian 个人知识库构建与自动整理（raw/wiki/output 三层）。",
-      "domain": "knowledge",
-      "installed_as": "claude-obsidian",
-      "origin": {
-        "note": "scout:claude-obsidian-kb",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/claude-obsidian-kb",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/claude-obsidian",
-      "source": "file"
-    },
     "knowledge/notes-know-you": {
       "description": "Sync Evernote notes to Markdown, update user memory",
       "domain": "knowledge",
@@ -1189,32 +572,6 @@
       "path": "skills/knowledge/notes-local-apple-notion-obsidian-more",
       "source": "file"
     },
-    "knowledge/notes-sync-cli-free": {
-      "description": "通过命令行高效管理本地Markdown笔记库，支持搜索、创建、移动与Frontmatter基础操作。",
-      "domain": "knowledge",
-      "installed_as": "notes-sync-cli-free",
-      "origin": {
-        "note": "scout:notes-sync-cli-free",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/notes-sync-cli-free",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/notes-sync-cli-free",
-      "source": "file"
-    },
-    "knowledge/notestore-lab-case-review": {
-      "description": "This skill should be used when the user asks to \"review an Apple Notes case root\", \"set up NoteStore Lab MCP\", \"run notes-recovery-mcp\", \"ask one bounded question about a case\", or \"compare two NoteStore Lab case roots\". It teaches install, first-success proof, and bounded case review without turning the repo into a hosted platform.",
-      "domain": "knowledge",
-      "installed_as": "notestore-lab-case-review",
-      "origin": {
-        "note": "scout:notestorelab-case-review",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/notestorelab-case-review",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/notestore-lab-case-review",
-      "source": "file"
-    },
     "knowledge/obsidian": {
       "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
       "domain": "knowledge",
@@ -1226,19 +583,6 @@
         "via": "clawhub"
       },
       "path": "skills/knowledge/obsidian",
-      "source": "file"
-    },
-    "knowledge/obsidian-assistant": {
-      "description": "Obsidian 知识管理专家助手（黑曜石助手）。当用户提到 Obsidian、知识库、笔记、vault、双向链接、标签整理、Dataview 查询、模板、知识图谱、MOC、每日笔记、Inbox 整理、笔记分类、Obsidian 插件配置、知识管理方法论（PARA/Zettelkasten/卡片盒），或者询问如何在 Obsidian 中做某件事时使用此技能。此技能会记录用户的 Obsidian 使用习惯，深入理解其知识库结构与标签逻辑，识别高频操作模式并将其提炼为可复用的模板、宏和配置，持续优化用户的知识管理工作流。",
-      "domain": "knowledge",
-      "installed_as": "obsidian-assistant",
-      "origin": {
-        "note": "scout:obsidian-assistant",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/obsidian-assistant",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/obsidian-assistant",
       "source": "file"
     },
     "knowledge/zettelkasten-note-tool": {
@@ -1287,28 +631,6 @@
       "path": "skills/media/youtube-content",
       "source": "file"
     },
-    "productivity/browser-control": {
-      "description": "使用 node.js 来控制浏览器，例如打开网页截图，获取网页内容",
-      "domain": "productivity",
-      "installed_as": "browser-control",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/productivity/browser-control",
-      "source": "file"
-    },
-    "productivity/hermes-desktop-plugins": {
-      "description": "Write desktop app plugins that add UI panes and commands.",
-      "domain": "productivity",
-      "installed_as": "hermes-desktop-plugins",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/productivity/hermes-desktop-plugins",
-      "source": "file"
-    },
     "productivity/himalaya": {
       "description": "Himalaya CLI: IMAP/SMTP email from terminal.",
       "domain": "productivity",
@@ -1318,28 +640,6 @@
         "type": "local"
       },
       "path": "skills/productivity/himalaya",
-      "source": "file"
-    },
-    "productivity/omv-manage": {
-      "description": "Manage an OpenMediaVault (OMV) host: shared folders, SMB/NFS/FTP/SSH services, RAID/mdadm/LUKS/SMART, OMV-Extras / Docker / Plex / qBittorrent, plus systemd, cron, firewall, rsync, auto-mount, and UPS. Use when the user asks to operate, configure, troubleshoot, or automate anything on an OMV box (Web UI, omv-rpc / omv-confdbadm via SSH, or hybrid). Triggers include phrases like \"OMV\", \"OpenMediaVault\", \"共享文件夹\", \"SMB\", \"NFS\", \"RAID\", \"快照\", \"Docker 插件\", \"OMV-Extras\", \"omv-rpc\", \"config.xml\", \"systemd 服务\".",
-      "domain": "productivity",
-      "installed_as": "omv-manage",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/productivity/omv-manage",
-      "source": "file"
-    },
-    "productivity/webhook-subscriptions": {
-      "description": "Webhook subscriptions: event-driven agent runs.",
-      "domain": "productivity",
-      "installed_as": "webhook-subscriptions",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/productivity/webhook-subscriptions",
       "source": "file"
     },
     "shared/ai-hallucination-fact-check-protocol": {

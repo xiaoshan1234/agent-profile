@@ -1,199 +1,131 @@
 # Hermes Agent Profile Repository
 
-This repository deploys role-specific Hermes Agent profiles from a single skill
-catalog. Deployment is idempotent: it creates a missing profile, skips an existing
-profile, installs shared and role-specific skills, and selects the requested SOUL.
+One skill catalog, four role profiles. Deployment is idempotent: it creates a
+missing profile, skips an existing one, installs the role's skills, and selects
+its SOUL.
+
+## Roles
+
+| Role | Scope | Skills |
+|---|---|---|
+| `finance-assistant` | 投研为主（A 股/美股/组合）+ 个人现金流与消费审计 | 25 |
+| `office-assistant` | 文档、表格、OCR、合同发票、会议行动项、邮件 | 10 |
+| `code-assistant` | 读改代码、测试、GitHub 流、委派 codex/opencode | 9 |
+| `life-assistant` | 笔记、健身、影音游戏、想法与任务 | 18 |
+
+Each skill entry carries a one-line reason, so a role explains itself:
+
+```json
+{
+  "schema": 2,
+  "name": "finance-assistant",
+  "status": "active",
+  "soul": "SOUL.md",
+  "skills": [{"id": "finance/dcf-valuation", "why": "DCF 内在价值建模"}]
+}
+```
+
+`status` is `active` or `draft`; drafts are not deployed, audited, or scouted for.
+
+## The staging rule
+
+`skills/` only ever contains skills a role mounts. Anything else waits in
+`staging/` with provenance, and `validate_repo.py` fails if that invariant breaks:
+
+```text
+scout / manual import  ->  staging/<domain>/<name>   (state: scout | curated)
+promote_skill.py       ->  skills/<domain>/<name>    + role.json entry with why
+```
+
+```bash
+python3 scripts/promote_skill.py --list
+python3 scripts/promote_skill.py --id finance/spending-audit \
+  --role finance-assistant --why "流水归类与订阅审计"
+```
+
+Staging both ways: `repo_lib.demote_skill()` parks a skill, `promote_skill()`
+brings it back. Demoted skills leave the catalog, so they also leave the
+skill-audit backlog — audit effort follows real usage.
 
 ## Directory layout
 
 ```text
 .
 |-- catalog/
-|   |-- common.json          Skills required by every role
-|   `-- skills.json          Generated inventory of every installable skill
-|-- roles/
-|   `-- <role>/
-|       |-- role.json        Canonical SOUL path and skill selection
-|       |-- SOUL.md          Deployable role identity
-|       |-- SKILLS.md        Generated human-readable index
-|       `-- references/      Optional non-skill assets
-|-- skills/
-|   |-- shared/              Cross-role skills such as find-skills
-|   |-- documents/           Document and office skills
-|   |-- education/           Education and IELTS skills
-|   |-- finance/             Finance and stock skills
-|   |-- design/              Interface design skills
-|   |-- media/               Media-processing skills
-|   |-- productivity/        Workspace and automation skills
-|   `-- lifestyle/           Personal lifestyle skills
-|-- souls/
-|   `-- *.md                 Named reusable SOUL options
-|-- schemas/
-|   |-- role.schema.json     Role v1/v2 manifest contract
-|   `-- skills.schema.json   Skill catalog contract
-|-- scripts/
-|   |-- deploy-hermes.sh     One-command deployment entrypoint
-|   |-- deploy_hermes.py     Profile, skill, and SOUL deployment
-|   |-- import_skill.py      Register local, GitHub, or Hermes registry skills
-|   |-- role_skill_scout.py  Discover role-relevant skills and import them with provenance
-|   |-- rebuild_catalog.py   Generate the catalog and role indexes
-|   |-- validate_repo.py     Validate manifests, sources, and generated files
-|   `-- repo_lib.py          Shared implementation helpers
+|   |-- common.json          Skills every role gets (empty by design)
+|   |-- skills.json          Generated inventory of deployable skills
+|   |-- staging.json         Every parked skill, with state and provenance
+|   |-- scout-queries.json   Per-role search terms for the scout
+|   `-- skill-sources.jsonl  Append-only provenance trail
+|-- roles/<role>/
+|   |-- role.json            SOUL path, status, skills + why
+|   |-- SOUL.md              Deployable role identity
+|   `-- SKILLS.md            Generated index (includes each why)
+|-- skills/<domain>/<name>   Deployable and mounted
+|-- staging/<domain>/<name>  Parked, not deployable
+|-- assets/                  Non-skill material kept on purpose (design refs)
+|-- souls/*.md               Named reusable SOUL options
+|-- schemas/                 Role and skill contracts
+|-- scripts/                 deploy, import, scout, promote, rebuild, validate
 `-- tests/
-    |-- test_hermes_deploy.py
-    |-- test_import_skill.py
-    `-- test_skill_converter.py
-```
-
-The role decision flow is:
-
-```text
-role.json + catalog/common.json
-        -> selected skill ids
-        -> catalog/skills.json
-        -> domain skill copy or Hermes registry install
 ```
 
 ## Deploy a role
 
 ```bash
-./scripts/deploy-hermes.sh english-teacher
+./scripts/deploy-hermes.sh finance-assistant
+./scripts/deploy-hermes.sh code-assistant --parts skills
+./scripts/deploy-hermes.sh office-assistant --profile docs --existing-only
+./scripts/deploy-hermes.sh life-assistant --soul ./my-soul.md
+./scripts/deploy-hermes.sh finance-assistant --dry-run
 ```
 
-This creates the profile only when it does not exist. Each role deploys its
-single `SOUL.md` plus the selected shared and domain skills.
+`HERMES_HOME` selects a custom Hermes root, `HERMES_BIN` the executable.
+Existing profiles are never recreated; changed skill copies need
+`--update-skills` (the old copies are backed up under the profile).
 
-Useful options:
+## Add or move skills
 
 ```bash
-# Deploy only SOUL or only skills
-./scripts/deploy-hermes.sh doc-assistant --parts soul
-./scripts/deploy-hermes.sh doc-assistant --parts skills
+# self-authored
+./scripts/import_skill.py --id documents/my-skill --from-dir ./my-skill
 
-# Deploy skills into an existing profile; fail if it does not exist
-./scripts/deploy-hermes.sh doc-assistant \
-  --profile existing-profile \
-  --parts skills \
-  --existing-only
+# GitHub snapshot with provenance
+./scripts/import_skill.py --id documents/example --git owner/repo \
+  --git-path path/to/skill --ref main
 
-# Deploy into a differently named profile
-./scripts/deploy-hermes.sh doc-assistant --profile docs
-
-# Override the role SOUL with a named SOUL or file
-./scripts/deploy-hermes.sh stock-manager --parts soul --soul base-hermes
-./scripts/deploy-hermes.sh fitness-coach --parts soul --soul ./my-soul.md
-
-# Replace changed skill copies; the previous copies are backed up in the profile
-./scripts/deploy-hermes.sh english-teacher --update-skills
-
-# Inspect the complete plan without writing anything
-./scripts/deploy-hermes.sh stock-manager --dry-run
+# Hermes registry pin
+./scripts/import_skill.py --id shared/registry-skill \
+  --hermes-identifier official/category/registry-skill
 ```
 
-`HERMES_HOME` selects a custom Hermes root. `HERMES_BIN` selects the Hermes
-executable. Existing profiles are never recreated; skills that already exist
-with different content are preserved unless `--update-skills` is explicit.
+`import_skill.py` writes straight into `skills/`, so the skill must be mounted in
+the same change or `validate_repo.py` will refuse it. Prefer the scout +
+promote path for anything you have not vetted yourself.
 
-## Add skills
+## Scout
 
-Self-authored skill:
-
-```bash
-./scripts/import_skill.py \
-  --id education/my-skill \
-  --from-dir ./path/to/my-skill \
-  --role english-teacher
-```
-
-Network-collected GitHub skill, snapshotted under `skills/<domain>/` with Git provenance:
-
-```bash
-./scripts/import_skill.py \
-  --id documents/example-skill \
-  --git owner/repo \
-  --git-path path/to/example-skill \
-  --ref main \
-  --role doc-assistant
-```
-
-Skill pinned directly to a Hermes registry identifier:
-
-```bash
-./scripts/import_skill.py \
-  --id shared/registry-skill \
-  --hermes-identifier official/category/registry-skill \
-  --common
-```
-
-Use `--common` for skills needed by every role. Use `--role <name>` for a
-single role. Then regenerate generated indexes:
-
-```bash
-./scripts/rebuild_catalog.py
-./scripts/validate_repo.py --check-generated
-```
-
-## Scout role-relevant skills
-
-`role_skill_scout.py` searches the registries (ClawHub, skills.sh, GitHub, official)
-for skills that match each role in `catalog/scout-queries.json`, then imports the
-best matches with provenance:
+`role_skill_scout.py` searches ClawHub, skills.sh, GitHub and the official
+registries using per-role keywords from `catalog/scout-queries.json`, scores
+candidates, runs a static security scan, and stages the survivors:
 
 ```bash
 python3 scripts/role_skill_scout.py                       # dry-run, all roles
-python3 scripts/role_skill_scout.py --roles english-teacher --max 1 --apply
+python3 scripts/role_skill_scout.py --roles code-assistant --max 2 --apply
 ```
 
-Selection rules: single-keyword queries (multi-word queries rarely match), keyword
-scoring against the candidate name + description (`min_score`, default 3), generic
-names (a skill literally called `fitness`) are rejected, same-name clashes are
-skipped, and a static security scan blocks anything whose scripts pipe downloads
-into a shell or read credentials. Imports are **not** wired into `role.json`
-automatically — the report says which role a skill matches, and wiring stays a
-human decision.
-
-Provenance for every imported skill lands in two places: the catalog entry
-(`origin.via`, `origin.note`, `origin.url`) and the append-only
-`catalog/skill-sources.jsonl` audit trail.
-
-## Convert an external skill
-
-The shared converter normalizes Codex, OpenClaw, Claude, or generic skill
-frontmatter into Hermes format and writes a manual-review report:
-
-```bash
-python3 skills/shared/skill-converter/scripts/convert_skill.py \
-  --source /path/to/source-skill \
-  --domain documents \
-  --name converted-skill \
-  --author "Original Author, Hermes Agent" \
-  --license MIT
-```
-
-Run with `--dry-run` first. The converter preserves the body while reporting
-tool names, OpenClaw metadata, platform assumptions, and Codex-only files that
-need review.
-
-## SOUL selection
-
-Each `role.json` can define:
-
-```json
-{
-  "schema": 2,
-  "name": "doc-assistant",
-  "soul": "SOUL.md",
-  "skills": ["documents/docx", "documents/pdf"]
-}
-```
-
-CLI `--parts` decides which side is deployed. `--soul` overrides the role's
-SOUL selection, `--soul none` leaves SOUL untouched, and any other value is
-resolved as a direct file path, `souls/<name>`, or `souls/<name>.md`.
+Nothing is mounted automatically; the report says which role a candidate suits
+and promoting stays a human decision. Queries may be plain strings or
+`{"q": "...", "domain": "knowledge"}` to route a hit into another domain.
 
 ## Verification
 
 ```bash
+./scripts/rebuild_catalog.py
 ./scripts/validate_repo.py --check-generated
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 ```
+
+Validation covers: role/skill ids, duplicate install names, SOUL presence,
+`status` values, every `skills/` entry having an owner, and staging
+entries matching directories on disk.

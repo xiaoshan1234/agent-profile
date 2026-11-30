@@ -2,8 +2,9 @@
 """Scout role-relevant skills from GitHub / ClawHub / skills.sh and import them with provenance.
 
 Dry-run by default: it only prints what it would import. `--apply` copies the
-selected skills into `skills/<domain>/<name>` and records where they came from
-(catalog origin + catalog/skill-sources.jsonl).
+selected skills into `staging/<domain>/<name>` and records where they came from
+(catalog/staging.json + catalog/skill-sources.jsonl). Nothing reaches `skills/`
+until `scripts/promote_skill.py --role ... --why ...` mounts it.
 
 Discovery goes through `hermes skills search <single-keyword> --json`, which
 already fans out to ClawHub, skills.sh, GitHub and the official registries.
@@ -26,8 +27,18 @@ import zipfile
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from import_skill import import_skill
-from repo_lib import RepoError, load_json, repo_root_from_script, utc_stamp, write_json_atomic
+from import_skill import import_skill  # noqa: F401  (kept for backwards-compatible imports)
+from repo_lib import (
+    COPY_IGNORE,
+    STAGING_DIR,
+    RepoError,
+    load_json,
+    repo_root_from_script,
+    staging_manifest,
+    utc_stamp,
+    validate_skill_id,
+    write_staging_manifest,
+)
 
 HERMES_BIN = os.environ.get("HERMES_BIN") or shutil.which("hermes") or "/Users/loner/.hermes/hermes-agent/.hermes/bin/hermes"
 CLAWHUB_API = "https://clawhub.ai/api/v1"
@@ -218,6 +229,26 @@ def normalize_frontmatter_name(skill_dir: Path, name: str, description: str = ""
     skill_md.write_text("\n".join(lines) + body, encoding="utf-8")
 
 
+def stage_skill(root: Path, skill_id: str, src_dir: Path, origin: Dict[str, Any], note: str = "") -> Path:
+    """Copy a fetched skill into staging/ (never straight into skills/)."""
+    domain, name, normalized = validate_skill_id(skill_id)
+    dest = root / STAGING_DIR / domain / name
+    if dest.exists() or (root / "skills" / domain / name).exists():
+        raise RepoError(f"{normalized} already exists in skills/ or staging/")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src_dir, dest, ignore=shutil.ignore_patterns(*COPY_IGNORE))
+    data = staging_manifest(root)
+    data["skills"][normalized] = {
+        "path": f"{STAGING_DIR}/{normalized}",
+        "state": "scout",
+        "origin": dict(origin),
+        "note": note,
+        "at": utc_stamp(),
+    }
+    write_staging_manifest(root, data)
+    return dest
+
+
 def scan_tree(skill_dir: Path) -> List[Dict[str, Any]]:
     findings: List[Dict[str, Any]] = []
     for path in sorted(skill_dir.rglob("*")):
@@ -288,16 +319,20 @@ def main(argv: Optional[List[str]] = None) -> int:
                 record = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if record.get("decision") == "imported":
+            if record.get("decision") in {"imported", "staged", "promoted"}:
                 seen_identifiers.add(record.get("identifier"))
 
     per_role: Dict[str, List[Dict[str, Any]]] = {}
     rejected: List[Dict[str, Any]] = []
     for role_name, role_config in roles.items():
         keywords = role_config.get("keywords", [])
-        domain = role_config.get("domain", "shared")
+        default_domain = role_config.get("domain", "shared")
         collected: Dict[str, Dict[str, Any]] = {}
         for query in role_config.get("queries", []):
+            domain = default_domain
+            if isinstance(query, dict):
+                domain = str(query.get("domain") or default_domain)
+                query = query.get("q") or ""
             for candidate in hermes_search(str(query), search_limit):
                 identifier = str(candidate["identifier"])
                 if identifier in seen_identifiers or identifier in collected:
@@ -370,18 +405,19 @@ def main(argv: Optional[List[str]] = None) -> int:
             if args.apply:
                 normalize_frontmatter_name(staged, name, str(candidate.get("description") or ""))
                 try:
-                    import_skill(repo_root, skill_id=skill_id, from_dir=str(staged), git=None, ref=args.ref,
-                                 git_path=None, hermes_identifier=None,
-                                 origin_kind="vendor", install_as=name, force=False, common=False, role=None,
-                                 origin_note=f"scout:{identifier}", origin_url=origin_url,
-                                 origin_via=str(candidate.get("source") or kind))
+                    stage_skill(
+                        repo_root, skill_id, staged,
+                        {"type": "vendor", "note": f"scout:{identifier}", "url": origin_url,
+                         "via": str(candidate.get("source") or kind)},
+                        note=f"role {candidate['role']} · score {candidate['score']}",
+                    )
                 except (RepoError, OSError) as exc:
                     outcome.update(decision="failed", note=str(exc)[:160])
                     results.append(outcome)
                     continue
                 imported += 1
                 taken_names.add(name)
-                outcome.update(decision="imported", note=(f"{len(warns)} 条可疑（未阻断）" if warns else ""))
+                outcome.update(decision="staged", note=(f"{len(warns)} 条可疑（未阻断）" if warns else ""))
             else:
                 outcome.update(decision="would-import", note=(f"{len(warns)} 条可疑（未阻断）" if warns else ""))
         results.append(outcome)
@@ -391,7 +427,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         provenance_path.parent.mkdir(parents=True, exist_ok=True)
         with provenance_path.open("a", encoding="utf-8") as handle:
             for item in results:
-                if item["decision"] != "imported":
+                if item["decision"] != "staged":
                     continue
                 handle.write(json.dumps({"at": stamp, **item}, ensure_ascii=False) + "\n")
 
@@ -401,9 +437,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     else:
-        print(f"{summary['mode']}: roles={len(roles)} selected={len(selected)} imported={imported}")
+        print(f"{summary['mode']}: roles={len(roles)} selected={len(selected)} staged={imported}")
         for item in results:
-            mark = {"imported": "✅", "would-import": "→", "rejected": "⛔", "skipped": "·", "failed": "!"}.get(item["decision"], "?")
+            mark = {"staged": "📥", "would-import": "→", "rejected": "⛔", "skipped": "·", "failed": "!"}.get(item["decision"], "?")
             print(f"  {mark} [{item['role']}] {item['identifier']}  score={item['score']} -> {item['skill_id']}"
                   + (f"  ({item['note']})" if item["note"] else ""))
         if rejected:

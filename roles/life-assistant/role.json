@@ -1,0 +1,81 @@
+{
+  "description": "Notes, training, media and hobbies: everyday life, never a diagnosis.",
+  "name": "life-assistant",
+  "schema": 2,
+  "skills": [
+    {
+      "id": "knowledge/notes-local-apple-notion-obsidian-more",
+      "why": "跨库笔记检索与整理（主力）"
+    },
+    {
+      "id": "knowledge/notes-knowledge-mapper",
+      "why": "笔记知识结构梳理"
+    },
+    {
+      "id": "knowledge/notes-know-you",
+      "why": "从笔记提炼偏好与经历"
+    },
+    {
+      "id": "knowledge/zettelkasten-note-tool",
+      "why": "卡片笔记（Zettelkasten）"
+    },
+    {
+      "id": "knowledge/obsidian",
+      "why": "Obsidian 库内读写"
+    },
+    {
+      "id": "knowledge/brainrepo",
+      "why": "本地知识库仓库操作"
+    },
+    {
+      "id": "health/workout-program-designer",
+      "why": "编排训练计划"
+    },
+    {
+      "id": "health/workout-logger",
+      "why": "记录每次训练"
+    },
+    {
+      "id": "health/workout-track",
+      "why": "训练进度跟踪与统计"
+    },
+    {
+      "id": "health/fitness-encyclopedia",
+      "why": "动作与训练常识查询"
+    },
+    {
+      "id": "health/fitness-for-desk-workers",
+      "why": "久坐族活动与拉伸"
+    },
+    {
+      "id": "media/youtube-content",
+      "why": "YouTube 字幕与内容处理"
+    },
+    {
+      "id": "lifestyle/minecraft-modpack-server",
+      "why": "Minecraft 模组服务器搭设"
+    },
+    {
+      "id": "lifestyle/pokemon-player",
+      "why": "宝可梦自动游玩"
+    },
+    {
+      "id": "shared/ai-hallucination-fact-check-protocol",
+      "why": "事实核查，防编造"
+    },
+    {
+      "id": "shared/ai-socratic-dialogue-designer",
+      "why": "苏格拉底式对话梳理"
+    },
+    {
+      "id": "shared/ideation",
+      "why": "想法发散与收敛"
+    },
+    {
+      "id": "shared/kanban",
+      "why": "任务看板推进"
+    }
+  ],
+  "soul": "SOUL.md",
+  "status": "active"
+}

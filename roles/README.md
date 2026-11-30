@@ -11,15 +11,18 @@ roles/<role>/
 ```
 
 `role.json` is the source of truth for deployment. The common skills in
-`catalog/common.json` are merged into every role, followed by the role-specific
-`skills` array.
+`catalog/common.json` are merged into every role (currently empty: roles are
+explicit), followed by the role-specific `skills` array.
 
-Schema-v2 roles reference their SOUL directly:
+Schema-v2 roles reference their SOUL directly and give every skill a reason:
 
 ```json
 {
   "schema": 2,
-  "soul": "SOUL.md"
+  "name": "life-assistant",
+  "status": "active",
+  "soul": "SOUL.md",
+  "skills": [{"id": "health/workout-logger", "why": "记录每次训练"}]
 }
 ```
 
@@ -32,7 +35,7 @@ After changing a role manifest or the skill catalog, regenerate indexes:
 Deploy a role with:
 
 ```bash
-./scripts/deploy-hermes.sh english-teacher
+./scripts/deploy-hermes.sh finance-assistant
 ```
 
 See the repository [README](../README.md) for deployment options.

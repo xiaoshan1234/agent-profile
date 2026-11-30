@@ -12,13 +12,18 @@ from rebuild_catalog import rebuild
 from repo_lib import (
     PROFILE_RE,
     RepoError,
+    STAGING_DIR,
+    STAGING_STATES,
     catalog_skills,
     common_skill_ids,
     ensure_unique_installed_names,
     repo_root_from_script,
     resolve_catalog_entry,
     role_manifest,
+    safe_repo_path,
     selected_skill_ids,
+    skill_id_of,
+    staging_manifest,
 )
 
 
@@ -38,6 +43,7 @@ def validate(root: Path, *, check_generated: bool) -> int:
             errors.append(str(exc))
 
     role_count = 0
+    mounted = set(common)
     for role_json in sorted((root / "roles").glob("*/role.json")):
         role_count += 1
         role = role_json.parent.name
@@ -45,10 +51,12 @@ def validate(root: Path, *, check_generated: bool) -> int:
             role_dir, manifest = role_manifest(root, role)
             if not PROFILE_RE.fullmatch(role):
                 errors.append(f"{role}: invalid profile id")
-            for skill_id in [*common, *manifest.get("skills", [])]:
-                if str(skill_id) not in catalog:
+            for value in manifest.get("skills", []):
+                skill_id = skill_id_of(value)
+                mounted.add(skill_id)
+                if skill_id not in catalog:
                     errors.append(f"{role}: unknown skill id {skill_id}")
-                if manifest.get("schema") == 2 and "/" not in str(skill_id):
+                if manifest.get("schema") == 2 and "/" not in skill_id:
                     errors.append(f"{role}: schema-v2 skill ids must be <domain>/<name>")
             selected = selected_skill_ids(root, role)
             entries = [
@@ -76,6 +84,55 @@ def validate(root: Path, *, check_generated: bool) -> int:
         except RepoError as exc:
             errors.append(str(exc))
 
+    # Every deployable skill must have an owner; anything else waits in staging/.
+    skills_root = root / "skills"
+    if skills_root.is_dir():
+        for domain_dir in sorted(path for path in skills_root.iterdir() if path.is_dir()):
+            if domain_dir.name in {"local", "vendor"}:
+                continue
+            for skill_dir in sorted(path for path in domain_dir.iterdir() if path.is_dir()):
+                if not (skill_dir / "SKILL.md").is_file():
+                    continue
+                skill_id = f"{domain_dir.name}/{skill_dir.name}"
+                if skill_id not in mounted:
+                    errors.append(
+                        f"{skill_id}: no role mounts this skill; move it to {STAGING_DIR}/ "
+                        "or mount it in a role.json"
+                    )
+
+    try:
+        staged = staging_manifest(root)["skills"]
+    except RepoError as exc:
+        errors.append(str(exc))
+        staged = {}
+    staging_root = root / STAGING_DIR
+    on_disk = set()
+    if staging_root.is_dir():
+        for domain_dir in sorted(path for path in staging_root.iterdir() if path.is_dir()):
+            for skill_dir in sorted(path for path in domain_dir.iterdir() if path.is_dir()):
+                on_disk.add(f"{domain_dir.name}/{skill_dir.name}")
+    for skill_id, entry in sorted(staged.items()):
+        state = str(entry.get("state", "")).strip()
+        if state not in STAGING_STATES:
+            errors.append(f"staging {skill_id}: state must be one of {sorted(STAGING_STATES)}")
+        if skill_id not in on_disk:
+            errors.append(f"staging {skill_id}: entry has no directory under {STAGING_DIR}/")
+        path_value = str(entry.get("path", "")).strip()
+        if path_value:
+            try:
+                if not (safe_repo_path(root, path_value) / "SKILL.md").is_file():
+                    errors.append(f"staging {skill_id}: missing SKILL.md at {path_value}")
+            except RepoError as exc:
+                errors.append(str(exc))
+        if "/" not in skill_id:
+            errors.append(f"staging {skill_id}: ids must be <domain>/<name>")
+        if skill_id in catalog:
+            errors.append(f"staging {skill_id}: also present in skills/ catalog")
+        if skill_id in mounted:
+            errors.append(f"staging {skill_id}: mounted by a role; promote it to skills/")
+    for skill_id in sorted(on_disk - set(staged)):
+        errors.append(f"staging {skill_id}: directory has no catalog/staging.json entry")
+
     if check_generated and not errors:
         return rebuild(root, check=True)
 
@@ -85,8 +142,8 @@ def validate(root: Path, *, check_generated: bool) -> int:
             print(f"  - {error}", file=sys.stderr)
         return 1
     print(
-        f"Validated {role_count} roles, {len(catalog)} catalog skills, "
-        f"and {len(common)} shared skills."
+        f"Validated {role_count} roles, {len(set(catalog) & mounted)} mounted skills, "
+        f"{len(staged)} staged skills, and {len(common)} shared skills."
     )
     return 0
 

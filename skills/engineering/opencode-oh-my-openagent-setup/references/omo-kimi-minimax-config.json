@@ -1,0 +1,231 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+
+  // ============================================================
+  // 模型性能与能力分析（基于 2026 年 6 月公开 benchmark）
+  // ============================================================
+  //
+  // === KIMI 系列 ===
+  // K2.7 (2026-06-12): 最强开源编程模型，1T 参数/32B 活跃，MoE 架构
+  //   - SWE-bench Verified: 60.4%（开源新高）
+  //   - Kimi Code Bench v2: 62.0（比 K2.6 +21.8%）
+  //   - MCP Mark Verified: 81.1（击败 Claude Opus 4.8）
+  //   - 强制思考模式，token 减少 30%，但采样参数锁定
+  //   - 适合：多文件重构、视觉转代码、多步 agentic 工作流
+  //
+  // K2.6 (2026-04-20): 次强开源模型，1T 参数
+  //   - SWE-Bench Pro: 58.6%（与 GPT-5.5 持平）
+  //   - Agent Swarm: 支持 300 子 agent 并行，4000 步
+  //   - 擅长：长时自主编码、agentic 编排
+  //   - 注意：存在 benchmark-to-production gap 争议
+  //
+  // K2.5 (2026-01): 强模型，但已被 K2.6/K2.7 超越
+  //   - SWE-bench Verified: 76.8%（早期数据）
+  //   - 现在主要用于中等复杂度任务
+  //
+  // K2-Thinking: 推理专用模型
+  //   - 适合：规划、分析、战略决策、多步推理
+  //   - 不适合：需要快速响应的任务
+  //
+  // === MINIMAX 系列 ===
+  // M3 (2026-06-01): MiniMax 最强模型，开源权重，1M 上下文
+  //   - SWE-Bench Pro: 59.0%（超越 GPT-5.5、Gemini 3.1 Pro）
+  //   - Terminal-Bench 2.1: 66.0%
+  //   - BrowseComp: 83.5（击败 Claude Opus 4.7）
+  //   - MSA 稀疏注意力架构：1M 上下文预填充快 9x，解码快 15x
+  //   - 适合：长上下文代码库、agentic 工具使用、多模态
+  //   - 注意：promo 价格 $0.30/$1.20，标准价格 $0.60/$2.40
+  //
+  // M2.7 (2026-03-18): 专有模型，非开源（M2/M2.5 是 Apache 2.0）
+  //   - SWE-Pro: 56.22%，SWE-Bench Verified: 78%
+  //   - 约 90% Claude Opus 4.6 质量，7% 成本
+  //   - 严重问题： verbosity tax（4x 输出 token），思考 token 过多
+  //   - 实际速度：45.6 TPS（标称 60-100 TPS）
+  //   - 长上下文性能差（全注意力架构瓶颈）
+  //   - 不推荐用于复杂任务，性价比不如 M3
+  //
+  // M2.5 (2026-02-12): 开源权重，MIT 协议，10B 活跃参数
+  //   - SWE-Bench Verified: 80.2%（接近 Claude Opus 4.6 的 80.8%）
+  //   - 成本比 Claude/GPT 低 10-20x
+  //   - 上下文 204.8K（架构支持 1M）
+  //   - 速度：比 M2.1 快 37%，匹配 Claude Opus 4.6 速度
+  //   - 适合：高性价比编码、自托管部署
+  //
+  // M2.1: 轻量模型，M2.5 的前代
+  // M2: 基础模型，最早版本
+  //
+  // === 策略总结 ===
+  // - 最关键任务（调度、构建、审查）：K2.7（最强开源）
+  // - 复杂编码/多文件：K2.7 或 M3（M3 长上下文更强）
+  // - 规划/分析/推理：K2-Thinking
+  // - 中等复杂度：K2.6 或 M3
+  // - 快速响应/搜索：M2.5-highspeed（性价比最高）
+  // - 简单任务：M2.5 或 M2.5-highspeed
+  // - 不推荐：M2.7（verbosity 问题严重，被 M3 全面超越）
+  // ============================================================
+
+  "agents": {
+    // Sisyphus: 主调度器，需要最强模型做决策和任务分解
+    "sisyphus": {
+      "model": "kimi-for-coding/k2p7",
+      "ultrawork": { "model": "kimi-for-coding/k2p7", "variant": "max" }
+    },
+    // Hephaestus: 构建者/实现者，需要最强模型写代码
+    "hephaestus": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // Prometheus: 规划者，需要推理能力做战略分析
+    "prometheus": {
+      "model": "kimi-for-coding/kimi-k2-thinking",
+      "prompt_append": "Leverage deep & quick agents heavily, always in parallel. Think step by step before delegating."
+    },
+    // Oracle: 审查者/验证者，需要最强模型做代码审查
+    "oracle": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // Atlas: 执行者，中等复杂任务，K2.6 足够
+    "atlas": {
+      "model": "kimi-for-coding/k2p6"
+    },
+    // Librarian: 检索/文档，M3 长上下文优势明显
+    "librarian": {
+      "model": "minimax-cn/MiniMax-M3"
+    },
+    // Explore: 代码搜索/探索，快速响应优先，用 M2.5-highspeed
+    "explore": {
+      "model": "minimax-cn/MiniMax-M2.5-highspeed"
+    },
+    // Multimodal-looker: 图片/视觉分析，K2.7 视觉转代码最佳
+    "multimodal-looker": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "high"
+    },
+    // Metis: 咨询/分析，推理能力重要
+    "metis": {
+      "model": "kimi-for-coding/kimi-k2-thinking"
+    },
+    // Momus: 批评/审查，需要强理解能力
+    "momus": {
+      "model": "kimi-for-coding/k2p7"
+    },
+    // Sisyphus-junior: 轻量调度，K2.6 足够
+    "sisyphus-junior": {
+      "model": "kimi-for-coding/k2p6"
+    }
+  },
+
+  // ============================================================
+  // 任务分类路由
+  // ============================================================
+  "categories": {
+    // 视觉工程（图片/多模态）：K2.7 视觉转代码最佳
+    "visual-engineering": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // 深度/复杂任务：K2.7 最强
+    "deep": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // 写作任务：Kimi 擅长中文
+    "writing": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "high"
+    },
+    // 快速/简单任务：M2.5-highspeed 极速响应
+    "quick": {
+      "model": "minimax-cn/MiniMax-M2.5-highspeed"
+    },
+    // 未指定高复杂度：K2.7 兜底
+    "unspecified-high": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // 未指定中等复杂度：M3 或 K2.6
+    "unspecified-medium": {
+      "model": "minimax-cn/MiniMax-M3"
+    },
+    // 未指定低复杂度：M2.5-highspeed
+    "unspecified-low": {
+      "model": "minimax-cn/MiniMax-M2.5-highspeed"
+    },
+    // Git 操作：简单任务，M2.5-highspeed
+    "git": {
+      "model": "minimax-cn/MiniMax-M2.5-highspeed",
+      "description": "All git operations",
+      "prompt_append": "Focus on atomic commits, clear messages, and safe operations."
+    },
+    // 搜索/检索：M2.5-highspeed 极速
+    "search": {
+      "model": "minimax-cn/MiniMax-M2.5-highspeed"
+    },
+    // 分析/推理：K2-Thinking 推理模型
+    "analysis": {
+      "model": "kimi-for-coding/kimi-k2-thinking"
+    },
+    // 代码生成：K2.7 最强
+    "code-generation": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // 代码审查：K2.7 最强
+    "code-review": {
+      "model": "kimi-for-coding/k2p7",
+      "variant": "max"
+    },
+    // 文档生成：M3 长上下文优势
+    "documentation": {
+      "model": "minimax-cn/MiniMax-M3"
+    },
+    // 测试生成：M3 或 K2.6
+    "testing": {
+      "model": "minimax-cn/MiniMax-M3"
+    },
+    // 长上下文任务：M3 1M 上下文优势
+    "long-context": {
+      "model": "minimax-cn/MiniMax-M3",
+      "variant": "max"
+    }
+  },
+
+  // ============================================================
+  // 后台任务并发配置（高性能，不考虑限制）
+  // ============================================================
+  "background_task": {
+    "providerConcurrency": {
+      "kimi-for-coding": 10,
+      "minimax-cn": 15
+    },
+    "modelConcurrency": {
+      "kimi-for-coding/k2p7": 5,
+      "kimi-for-coding/k2p6": 5,
+      "kimi-for-coding/k2p5": 5,
+      "kimi-for-coding/kimi-k2-thinking": 3,
+      "minimax-cn/MiniMax-M3": 5,
+      "minimax-cn/MiniMax-M2.7": 2,
+      "minimax-cn/MiniMax-M2.7-highspeed": 3,
+      "minimax-cn/MiniMax-M2.5": 8,
+      "minimax-cn/MiniMax-M2.5-highspeed": 15,
+      "minimax-cn/MiniMax-M2.1": 10,
+      "minimax-cn/MiniMax-M2": 10
+    }
+  },
+
+  // ============================================================
+  // 实验性功能
+  // ============================================================
+  "experimental": {
+    "aggressive_truncation": true,
+    "task_system": true
+  },
+
+  // ============================================================
+  // Tmux 集成（可选）
+  // ============================================================
+  "tmux": {
+    "enabled": false
+  }
+}

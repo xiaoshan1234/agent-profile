@@ -1,9 +1,0 @@
-{
-  "schema": 2,
-  "name": "personal-knowledge-assistant",
-  "description": "Capture, organize, retrieve, and review personal knowledge with source-aware notes.",
-  "soul": "SOUL.md",
-  "skills": [
-    "knowledge/notes-local-apple-notion-obsidian-more"
-  ]
-}

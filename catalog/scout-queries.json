@@ -4,37 +4,35 @@
   "max_per_role": 2,
   "min_score": 3,
   "search_limit": 10,
-  "notes": "单关键词查询（多词查询在 registry 里几乎命中不了）；keywords 用于命中打分，命中 >= min_score 才收。domain 决定技能落进 skills/<domain>/。",
+  "notes": "单关键词查询（多词查询在 registry 里几乎命中不了）；keywords 用于命中打分，命中 >= min_score 才收。domain 决定技能落到 staging/<domain>/，queries 里的对象写法可按查询指定 domain。挖到的技能先进 staging/，必须用 promote_skill.py --role <角色> --why <理由> 才进 skills/。",
   "roles": {
-    "doc-assistant": {
+    "finance-assistant": {
+      "domain": "finance",
+      "queries": ["stock", "valuation", "portfolio", "dividend", "earnings", "budget"],
+      "keywords": ["stock", "equity", "portfolio", "valuation", "earnings", "dividend", "screen", "dcf", "factor", "budget", "spending", "cashflow", "expense", "subscription"]
+    },
+    "office-assistant": {
       "domain": "documents",
-      "queries": ["pdf", "docx", "xlsx", "ocr", "contract", "invoice"],
+      "queries": ["pdf", "docx", "xlsx", "ocr", "contract", "invoice", "meeting"],
       "keywords": ["pdf", "docx", "xlsx", "powerpoint", "pptx", "word", "excel", "ocr", "meeting", "minutes", "document", "contract", "invoice", "extract", "template"]
     },
-    "english-teacher": {
-      "domain": "education",
-      "queries": ["ielts", "esl", "vocabulary", "grammar", "reading", "speaking"],
-      "keywords": ["ielts", "esl", "english", "grammar", "vocabulary", "lesson", "learner", "teaching", "writing", "band", "speaking", "listening", "comprehension"]
+    "code-assistant": {
+      "domain": "engineering",
+      "queries": ["git", "pull-request", "code-review", "testing", "debugging", "refactor"],
+      "keywords": ["git", "github", "pull-request", "review", "test", "testing", "debug", "refactor", "lint", "ci", "commit", "patch", "typescript", "python"]
     },
-    "fitness-coach": {
+    "life-assistant": {
       "domain": "health",
-      "queries": ["workout", "fitness", "strength", "running", "mobility"],
-      "keywords": ["workout", "training", "strength", "hypertrophy", "mobility", "running", "recovery", "fitness", "exercise", "program", "sets", "reps", "rpe"]
-    },
-    "personal-knowledge-assistant": {
-      "domain": "knowledge",
-      "queries": ["obsidian", "notes", "zettelkasten", "journal", "markdown"],
-      "keywords": ["obsidian", "zettelkasten", "note", "notes", "pkm", "markdown", "knowledge", "wiki", "backlink", "journal", "capture", "review"]
-    },
-    "stock-manager": {
-      "domain": "finance",
-      "queries": ["stock", "portfolio", "options", "earnings", "dividend"],
-      "keywords": ["stock", "equity", "portfolio", "valuation", "earnings", "option", "dividend", "market", "screener", "risk", "backtest", "ticker"]
-    },
-    "ui-designer": {
-      "domain": "design",
-      "queries": ["figma", "tailwind", "accessibility", "design", "css"],
-      "keywords": ["figma", "tailwind", "design", "component", "accessibility", "a11y", "ui", "ux", "css", "token", "layout", "typography"]
+      "queries": [
+        "workout",
+        "running",
+        "mobility",
+        "meal",
+        {"q": "obsidian", "domain": "knowledge"},
+        {"q": "habit", "domain": "knowledge"},
+        {"q": "podcast", "domain": "media"}
+      ],
+      "keywords": ["workout", "training", "strength", "mobility", "running", "recovery", "fitness", "exercise", "protein", "meal", "note", "notes", "obsidian", "pkm", "habit", "review", "podcast", "subtitle"]
     }
   }
 }

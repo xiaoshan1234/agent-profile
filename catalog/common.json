@@ -1,7 +1,4 @@
 {
   "schema": 1,
-  "skills": [
-    "shared/kanban",
-    "shared/skill-maker"
-  ]
+  "skills": []
 }

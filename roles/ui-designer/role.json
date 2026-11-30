@@ -1,7 +1,0 @@
-{
-  "schema": 2,
-  "name": "ui-designer",
-  "description": "Design interfaces from real design systems, extracting tokens and producing implementation-ready components.",
-  "soul": "SOUL.md",
-  "skills": []
-}
