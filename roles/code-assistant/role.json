@@ -1,23 +1,11 @@
 {
-  "description": "Read, change and verify code; GitHub flow; delegate to local coding agents.",
+  "description": "出计划、委派编码 agent、验收 diff、管技能：内置 github/codex/TDD 之外的部分。",
   "name": "code-assistant",
   "schema": 2,
   "skills": [
     {
-      "id": "engineering/software-development",
-      "why": "读-改-验证的通用编码规范"
-    },
-    {
       "id": "engineering/plan",
-      "why": "多步任务的实施计划"
-    },
-    {
-      "id": "engineering/writing-plans",
-      "why": "把需求写成可执行计划"
-    },
-    {
-      "id": "engineering/github-workflows",
-      "why": "GitHub 认证、仓库、issue、PR、CI"
+      "why": "多步任务先出计划再动手"
     },
     {
       "id": "engineering/autonomous-coding-agents",
@@ -33,7 +21,7 @@
     },
     {
       "id": "shared/skill-converter",
-      "why": "把外部技能转成 Hermes 格式"
+      "why": "外部技能转 Hermes 格式"
     },
     {
       "id": "shared/skill-maker",

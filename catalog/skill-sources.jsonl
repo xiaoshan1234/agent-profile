@@ -52,3 +52,13 @@
 {"at": "20261128T010515Z", "role": "personal-knowledge-assistant", "identifier": "notes-sync-cli-free", "name": "notes-sync-cli-free", "skill_id": "knowledge/notes-sync-cli-free", "score": 3, "source": "clawhub", "trust": "community", "description": "通过命令行高效管理本地Markdown笔记库，支持搜索、创建、移动与Frontmatter基础操作。", "decision": "imported", "note": "", "security": []}
 {"at": "20261129T010130Z", "role": "personal-knowledge-assistant", "identifier": "notestorelab-case-review", "name": "notestore-lab-case-review", "skill_id": "knowledge/notestore-lab-case-review", "score": 3, "source": "clawhub", "trust": "community", "description": "This skill should be used when the user asks to \"review an Apple Notes case root\", \"set up NoteStore Lab MCP\", \"run notes-recovery-mcp\", \"ask one bounded que...", "decision": "imported", "note": "", "security": []}
 {"at": "20261129T010229Z", "role": "personal-knowledge-assistant", "identifier": "obsidian-assistant", "name": "obsidian-assistant", "skill_id": "knowledge/obsidian-assistant", "score": 3, "source": "clawhub", "trust": "community", "description": "Obsidian 知识管理专家助手（黑曜石助手）。当用户提到 Obsidian、知识库、笔记、vault、双向链接、标签整理、Dataview 查询、模板、知识图谱、MOC、每日笔记、Inbox 整理、笔记分类、Obsidian 插件配置、知识管理方法论（PARA/Zettelkasten/卡片盒），或者询问如何...", "decision": "imported", "note": "", "security": []}
+{"skill_id": "documents/document-to-action-items", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "documents/docx", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "documents/meeting-action-items", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "documents/pdf", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "documents/xlsx", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "knowledge/obsidian", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "media/youtube-content", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "productivity/himalaya", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "design/claude-design", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}
+{"skill_id": "design/touchdesigner-mcp", "decision": "dropped-bundled", "reason": "Hermes 自带同名技能，仓库不再维护副本"}

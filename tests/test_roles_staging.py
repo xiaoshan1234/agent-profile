@@ -108,6 +108,31 @@ class StagingRepoTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("staging demo/ghost: directory has no catalog/staging.json entry", stderr)
 
+    def test_role_over_ten_skills_fails(self) -> None:
+        ids = []
+        for index in range(1, 11):
+            name = f"extra{index}"
+            self._write_skill(self.root / "skills" / "demo" / name, name)
+            ids.append({"id": f"demo/{name}", "why": "fill"})
+        self._write_role({"schema": 2, "name": "demo", "description": "d", "soul": "SOUL.md",
+                          "skills": [{"id": "demo/alpha", "why": "keep"}] + ids})
+        rebuild(self.root, check=False)
+        code, stderr = self._validate()
+        self.assertEqual(code, 1)
+        self.assertIn("a role keeps at most 10", stderr)
+
+    def test_soul_over_500_chars_fails(self) -> None:
+        (self.root / "roles" / "demo" / "SOUL.md").write_text("x" * 501)
+        code, stderr = self._validate()
+        self.assertEqual(code, 1)
+        self.assertIn("keep a SOUL under 500", stderr)
+
+    def test_bundled_duplicate_fails(self) -> None:
+        (self.root / "catalog" / "bundled-names.json").write_text(json.dumps({"schema": 1, "names": ["alpha"]}))
+        code, stderr = self._validate()
+        self.assertEqual(code, 1)
+        self.assertIn("duplicates Hermes built-in skill 'alpha'", stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

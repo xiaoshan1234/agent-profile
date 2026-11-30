@@ -309,6 +309,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     search_limit = int(config.get("search_limit", 10))
 
     catalog = load_json(repo_root / "catalog" / "skills.json").get("skills", {})
+    builtin_path = repo_root / "catalog" / "bundled-names.json"
+    bundled_names_set = set()
+    if builtin_path.is_file():
+        bundled_names_set = {str(name) for name in load_json(builtin_path).get("names", [])}
     taken_names = {str(entry.get("installed_as", "")).lower() for entry in catalog.values()}
     taken_names |= {Path(entry.get("path", "")).name.lower() for entry in catalog.values()}
     seen_identifiers = set()
@@ -341,6 +345,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                 if score < min_score:
                     continue
                 slug = slugify(candidate.get("name", ""))
+                if slug in bundled_names_set:
+                    rejected.append({"role": role_name, "identifier": identifier, "name": candidate.get("name"),
+                                     "reason": "Hermes 自带同名技能", "score": score})
+                    continue
                 if slug in GENERIC_NAMES or len(slug) < 5:
                     rejected.append({"role": role_name, "identifier": identifier, "name": candidate.get("name"),
                                      "reason": "名字过于宽泛/过短", "score": score})

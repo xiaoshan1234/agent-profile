@@ -14,28 +14,6 @@
       "path": "skills/documents/contract-template",
       "source": "file"
     },
-    "documents/document-to-action-items": {
-      "description": "Extract cited obligations, deadlines, tasks from documents.",
-      "domain": "documents",
-      "installed_as": "document-to-action-items",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/documents/document-to-action-items",
-      "source": "file"
-    },
-    "documents/docx": {
-      "description": "Create, read, edit, template, and review Word .docx files.",
-      "domain": "documents",
-      "installed_as": "docx",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/documents/docx",
-      "source": "file"
-    },
     "documents/invoice-template": {
       "description": "Generate professional PDF invoices from templates",
       "domain": "documents",
@@ -47,17 +25,6 @@
         "via": "skills.sh"
       },
       "path": "skills/documents/invoice-template",
-      "source": "file"
-    },
-    "documents/meeting-action-items": {
-      "description": "Turn meeting notes into cited decisions, owners, tickets.",
-      "domain": "documents",
-      "installed_as": "meeting-action-items",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/documents/meeting-action-items",
       "source": "file"
     },
     "documents/ocr-word": {
@@ -73,17 +40,6 @@
       "path": "skills/documents/ocr-word",
       "source": "file"
     },
-    "documents/pdf": {
-      "description": "Create, read, merge, fill, and secure PDF files.",
-      "domain": "documents",
-      "installed_as": "pdf",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/documents/pdf",
-      "source": "file"
-    },
     "documents/pdf-text-extraction": {
       "description": "Bulk PDF-to-text with triage and selective OCR.",
       "domain": "documents",
@@ -93,17 +49,6 @@
         "type": "vendor"
       },
       "path": "skills/documents/pdf-text-extraction",
-      "source": "file"
-    },
-    "documents/xlsx": {
-      "description": "Create, read, edit Excel .xlsx workbooks and CSVs.",
-      "domain": "documents",
-      "installed_as": "xlsx",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/documents/xlsx",
       "source": "file"
     },
     "engineering/autonomous-coding-agents": {
@@ -116,18 +61,6 @@
         "via": "local"
       },
       "path": "skills/engineering/autonomous-coding-agents",
-      "source": "file"
-    },
-    "engineering/github-workflows": {
-      "description": "Any GitHub work: auth, repos, issues, PRs, review, CI",
-      "domain": "engineering",
-      "installed_as": "github-workflows",
-      "origin": {
-        "note": "orange profile: local curation",
-        "type": "local",
-        "via": "local"
-      },
-      "path": "skills/engineering/github-workflows",
       "source": "file"
     },
     "engineering/opencode-oh-my-openagent-setup": {
@@ -154,30 +87,6 @@
       "path": "skills/engineering/plan",
       "source": "file"
     },
-    "engineering/software-development": {
-      "description": "Software dev umbrella: planning, TDD, debug, code review",
-      "domain": "engineering",
-      "installed_as": "software-development",
-      "origin": {
-        "note": "orange profile: local curation",
-        "type": "local",
-        "via": "local"
-      },
-      "path": "skills/engineering/software-development",
-      "source": "file"
-    },
-    "engineering/writing-plans": {
-      "description": "Use when you have a spec or requirements for a multi-step task. Creates comprehensive implementation plans with bite-sized tasks, exact file paths, and complete code examples.",
-      "domain": "engineering",
-      "installed_as": "writing-plans",
-      "origin": {
-        "note": "orange profile: local curation",
-        "type": "local",
-        "via": "local"
-      },
-      "path": "skills/engineering/writing-plans",
-      "source": "file"
-    },
     "finance/dcf-valuation": {
       "description": "Discounted Cash Flow (DCF) intrinsic value modeling with sensitivity analysis",
       "domain": "finance",
@@ -187,39 +96,6 @@
         "type": "vendor"
       },
       "path": "skills/finance/dcf-valuation",
-      "source": "file"
-    },
-    "finance/earnings-call-analysis": {
-      "description": "Analyze earnings call transcripts for sentiment, key themes, and management tone",
-      "domain": "finance",
-      "installed_as": "earnings-call-analysis",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/earnings-call-analysis",
-      "source": "file"
-    },
-    "finance/esg-screener": {
-      "description": "从ESG（环境、社会、治理）视角筛选和分析A股上市公司，评估可持续发展实践、争议事件和负责任投资标准。当用户询问ESG投资、可持续投资、社会责任投资、绿色投资、碳足迹分析、公司治理评估、争议事件筛查、排除清单，或对公司或组合进行ESG评分时使用此技能。",
-      "domain": "finance",
-      "installed_as": "esg-screener",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/esg-screener",
-      "source": "file"
-    },
-    "finance/event-driven-detector": {
-      "description": "识别和分析可能创造定价偏差的A股公司事件，包括并购重组、资产注入、回购增持、管理层变更和指数调整。当用户询问并购重组机会、资产注入、股份回购分析、国企改革、指数调整交易、特殊事件投资或事件驱动策略时使用此技能。",
-      "domain": "finance",
-      "installed_as": "event-driven-detector",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/event-driven-detector",
       "source": "file"
     },
     "finance/financial-statement-analyzer": {
@@ -244,50 +120,6 @@
       "path": "skills/finance/findata-toolkit-cn",
       "source": "file"
     },
-    "finance/fundamental-analysis": {
-      "description": "Deep fundamental analysis of US stocks using financial statements",
-      "domain": "finance",
-      "installed_as": "fundamental-analysis",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/fundamental-analysis",
-      "source": "file"
-    },
-    "finance/high-dividend-strategy": {
-      "description": "分析A股高股息策略，评估红利股的收益可持续性与长期回报。当用户询问高股息股票、红利策略、A股分红分析、现金分红覆盖率、中证红利指数成分股、股息率排名或长期收入型投资时使用此技能。",
-      "domain": "finance",
-      "installed_as": "high-dividend-strategy",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/high-dividend-strategy",
-      "source": "file"
-    },
-    "finance/insider-trading": {
-      "description": "Track and analyze insider buying/selling activity from SEC Form 4 filings",
-      "domain": "finance",
-      "installed_as": "insider-trading",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/insider-trading",
-      "source": "file"
-    },
-    "finance/insider-trading-analyzer": {
-      "description": "分析A股市场董监高及重要股东增减持行为，识别具有显著管理层信心信号的公司。当用户询问董监高增持、大股东买入、内部人交易分析、管理层增持信号、股东增减持动态时使用此技能。",
-      "domain": "finance",
-      "installed_as": "insider-trading-analyzer",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/insider-trading-analyzer",
-      "source": "file"
-    },
     "finance/personal-budget-planning": {
       "description": "Plan personal cash flow, budgets and emergency funds.",
       "domain": "finance",
@@ -310,19 +142,6 @@
       "path": "skills/finance/portfolio-health-check",
       "source": "file"
     },
-    "finance/portfolio-optimization": {
-      "description": "用户要构建/优化/回测/再平衡股票组合时：Mean-CVaR、有效前沿、cuOpt",
-      "domain": "finance",
-      "installed_as": "portfolio-optimization",
-      "origin": {
-        "note": "scout:NVIDIA/skills/skills/portfolio-optimization",
-        "type": "vendor",
-        "url": "https://github.com/NVIDIA/skills",
-        "via": "github"
-      },
-      "path": "skills/finance/portfolio-optimization",
-      "source": "file"
-    },
     "finance/quant-factor-screener": {
       "description": "使用正式因子模型进行系统化多因子A股筛选，识别具有有利因子暴露的个股。当用户询问因子投资、多因子筛选、价值/动量/质量因子分析、因子打分、因子择时、Smart Beta策略、量化选股或基于学术因子的系统化选股时使用此技能。",
       "domain": "finance",
@@ -332,17 +151,6 @@
         "type": "vendor"
       },
       "path": "skills/finance/quant-factor-screener",
-      "source": "file"
-    },
-    "finance/risk-adjusted-return-optimizer": {
-      "description": "为中国投资者构建风险调整后收益最优的A股投资组合，根据资金规模、风险偏好和投资期限进行资产配置。当用户询问构建投资组合、资产配置、A股组合优化、仓位管理、再平衡策略，或要求根据特定金额和风险偏好提供组合构建建议时使用此技能。",
-      "domain": "finance",
-      "installed_as": "risk-adjusted-return-optimizer",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/risk-adjusted-return-optimizer",
       "source": "file"
     },
     "finance/sector-rotation-detector": {
@@ -356,28 +164,6 @@
       "path": "skills/finance/sector-rotation-detector",
       "source": "file"
     },
-    "finance/sentiment-reality-gap": {
-      "description": "识别A股市场中被过度看空但基本面稳健的逆向投资机会。当用户询问逆向投资、超跌反弹、市场错误定价、情绪与基本面背离、被市场误解的公司、负面情绪过度反应、或者寻找\"市场错杀\"机会时使用此技能。",
-      "domain": "finance",
-      "installed_as": "sentiment-reality-gap",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/sentiment-reality-gap",
-      "source": "file"
-    },
-    "finance/small-cap-growth-identifier": {
-      "description": "识别A股市场中被忽视的小市值高成长公司。当用户询问小盘成长股、低市值高增长公司、被忽略的小盘股、专精特新企业、或要求筛选市值小但增长快的A股时使用此技能。",
-      "domain": "finance",
-      "installed_as": "small-cap-growth-identifier",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/small-cap-growth-identifier",
-      "source": "file"
-    },
     "finance/spending-audit": {
       "description": "Classify spending, audit subscriptions, propose cutbacks.",
       "domain": "finance",
@@ -387,17 +173,6 @@
         "type": "local"
       },
       "path": "skills/finance/spending-audit",
-      "source": "file"
-    },
-    "finance/stock-eval": {
-      "description": "Evaluate US stocks with comprehensive fundamental and valuation analysis",
-      "domain": "finance",
-      "installed_as": "stock-eval",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/stock-eval",
       "source": "file"
     },
     "finance/stock-watcher": {
@@ -411,39 +186,6 @@
       "path": "skills/finance/stock-watcher",
       "source": "file"
     },
-    "finance/suitability-report-generator": {
-      "description": "生成机构级投资适当性报告，包括投资理由、风险披露和客户适当性评估。当用户要求记录投资决策、创建合规报告、生成风险披露文件、准备面向客户的投资理由说明、撰写适当性评估报告，或为投资建议或组合出具信义义务文档时使用此技能。",
-      "domain": "finance",
-      "installed_as": "suitability-report-generator",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/suitability-report-generator",
-      "source": "file"
-    },
-    "finance/tech-hype-vs-fundamentals": {
-      "description": "对比分析A股科技公司的估值泡沫与基本面，识别被高估和被低估的科技股。当用户询问科技股估值、A股科技泡沫、科创板估值是否合理、AI/芯片/新能源等热门科技板块的估值分析、或对比科技公司增长与估值时使用此技能。",
-      "domain": "finance",
-      "installed_as": "tech-hype-vs-fundamentals",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/tech-hype-vs-fundamentals",
-      "source": "file"
-    },
-    "finance/technical-analysis": {
-      "description": "Technical analysis of US stocks using charts and indicators",
-      "domain": "finance",
-      "installed_as": "technical-analysis",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/finance/technical-analysis",
-      "source": "file"
-    },
     "finance/undervalued-stock-screener": {
       "description": "扫描A股市场，筛选基本面强劲但市值被低估的上市公司。当用户询问低估值股票、价值投资筛选、A股便宜股票、低PE或低PB公司、基本面强但被低估的公司、或要求运行估值筛选器时使用此技能。",
       "domain": "finance",
@@ -453,19 +195,6 @@
         "type": "vendor"
       },
       "path": "skills/finance/undervalued-stock-screener",
-      "source": "file"
-    },
-    "health/fitness-encyclopedia": {
-      "description": "Fitness plans, nutrition calc, strength and joint checks",
-      "domain": "health",
-      "installed_as": "fitness-encyclopedia",
-      "origin": {
-        "note": "scout:fitness-encyclopedia",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/fitness-encyclopedia",
-        "via": "clawhub"
-      },
-      "path": "skills/health/fitness-encyclopedia",
       "source": "file"
     },
     "health/fitness-for-desk-workers": {
@@ -507,32 +236,6 @@
       "path": "skills/health/workout-program-designer",
       "source": "file"
     },
-    "health/workout-track": {
-      "description": "Record strength workouts (sets/reps) into life_db",
-      "domain": "health",
-      "installed_as": "workout-track",
-      "origin": {
-        "note": "scout:workout-track",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/workout-track",
-        "via": "clawhub"
-      },
-      "path": "skills/health/workout-track",
-      "source": "file"
-    },
-    "knowledge/brainrepo": {
-      "description": "Your personal knowledge repository — capture, organize, and retrieve everything using PARA + Zettelkasten. Triggers on: \"save this\", \"remember\", \"note\", \"capture\", \"brain dump\", daily/weekly reviews, searching stored knowledge, managing projects/areas/people. Works with any AI agent that reads markdown. Stores everything as .md files in a Git repo for Obsidian, VS Code, or any editor.",
-      "domain": "knowledge",
-      "installed_as": "brainrepo",
-      "origin": {
-        "note": "scout:brainrepo",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/brainrepo",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/brainrepo",
-      "source": "file"
-    },
     "knowledge/notes-know-you": {
       "description": "Sync Evernote notes to Markdown, update user memory",
       "domain": "knowledge",
@@ -572,32 +275,6 @@
       "path": "skills/knowledge/notes-local-apple-notion-obsidian-more",
       "source": "file"
     },
-    "knowledge/obsidian": {
-      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
-      "domain": "knowledge",
-      "installed_as": "obsidian",
-      "origin": {
-        "note": "scout:nidhov01-obsidian",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/nidhov01-obsidian",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/obsidian",
-      "source": "file"
-    },
-    "knowledge/zettelkasten-note-tool": {
-      "description": "Manage a Zettelkasten slip-box vault via the zk.py CLI.",
-      "domain": "knowledge",
-      "installed_as": "zettelkasten-note-tool",
-      "origin": {
-        "note": "scout:znote",
-        "type": "vendor",
-        "url": "https://clawhub.ai/skills/znote",
-        "via": "clawhub"
-      },
-      "path": "skills/knowledge/zettelkasten-note-tool",
-      "source": "file"
-    },
     "lifestyle/minecraft-modpack-server": {
       "description": "Host modded Minecraft servers (CurseForge, Modrinth).",
       "domain": "lifestyle",
@@ -620,28 +297,6 @@
       "path": "skills/lifestyle/pokemon-player",
       "source": "file"
     },
-    "media/youtube-content": {
-      "description": "YouTube transcripts to summaries, threads, blogs.",
-      "domain": "media",
-      "installed_as": "youtube-content",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/media/youtube-content",
-      "source": "file"
-    },
-    "productivity/himalaya": {
-      "description": "Himalaya CLI: IMAP/SMTP email from terminal.",
-      "domain": "productivity",
-      "installed_as": "himalaya",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/productivity/himalaya",
-      "source": "file"
-    },
     "shared/ai-hallucination-fact-check-protocol": {
       "description": "Design a fact-checking protocol for AI-generated text, extending SIFT with AI-specific adaptations for hallucination detection. Use when students need to verify AI claims and citations.",
       "domain": "shared",
@@ -653,17 +308,6 @@
       "path": "skills/shared/ai-hallucination-fact-check-protocol",
       "source": "file"
     },
-    "shared/ai-socratic-dialogue-designer": {
-      "description": "Design a multi-round questioning sequence for interrogating AI chatbot answers, tracking how responses shift and distinguishing genuine updates from sycophantic capitulation. Use when teaching students to probe AI critically.",
-      "domain": "shared",
-      "installed_as": "ai-socratic-dialogue-designer",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "skills/shared/ai-socratic-dialogue-designer",
-      "source": "file"
-    },
     "shared/find-skill": {
       "description": "Find and install skills from configured registries.",
       "domain": "shared",
@@ -673,17 +317,6 @@
         "type": "local"
       },
       "path": "skills/shared/find-skill",
-      "source": "file"
-    },
-    "shared/ideation": {
-      "description": "Generate project ideas via creative constraints.",
-      "domain": "shared",
-      "installed_as": "ideation",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "local"
-      },
-      "path": "skills/shared/ideation",
       "source": "file"
     },
     "shared/kanban": {

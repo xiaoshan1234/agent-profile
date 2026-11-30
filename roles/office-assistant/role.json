@@ -1,47 +1,23 @@
 {
-  "description": "Documents, spreadsheets, contracts, invoices and meeting action items.",
+  "description": "文档的抽取、OCR、合同发票模板：Hermes 内置 docx/xlsx/pdf 之外的那部分。",
   "name": "office-assistant",
   "schema": 2,
   "skills": [
     {
-      "id": "documents/docx",
-      "why": "Word 文档创建与改写"
-    },
-    {
-      "id": "documents/xlsx",
-      "why": "Excel 表格、公式与透视"
-    },
-    {
-      "id": "documents/pdf",
-      "why": "PDF 生成、合并与拆分"
-    },
-    {
       "id": "documents/pdf-text-extraction",
-      "why": "从有文字层的 PDF 抽原文"
+      "why": "有文字层的 PDF 抽原文"
     },
     {
       "id": "documents/ocr-word",
       "why": "扫描件本地 OCR 出文字"
     },
     {
-      "id": "documents/meeting-action-items",
-      "why": "会议记录转行动项"
-    },
-    {
-      "id": "documents/document-to-action-items",
-      "why": "一般文档转行动项"
-    },
-    {
       "id": "documents/contract-template",
-      "why": "合同模板套用与条款定位"
+      "why": "合同模板与条款定位"
     },
     {
       "id": "documents/invoice-template",
       "why": "发票模板与金额核对"
-    },
-    {
-      "id": "productivity/himalaya",
-      "why": "命令行读写邮件"
     }
   ],
   "soul": "SOUL.md",

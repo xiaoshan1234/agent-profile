@@ -8,10 +8,12 @@ its SOUL.
 
 | Role | Scope | Skills |
 |---|---|---|
-| `finance-assistant` | 投研为主（A 股/美股/组合）+ 个人现金流与消费审计 | 25 |
-| `office-assistant` | 文档、表格、OCR、合同发票、会议行动项、邮件 | 10 |
-| `code-assistant` | 读改代码、测试、GitHub 流、委派 codex/opencode | 9 |
-| `life-assistant` | 笔记、健身、影音游戏、想法与任务 | 18 |
+| `finance-assistant` | 投研（A 股优先）+ 现金流与消费审计 | 10 |
+| `office-assistant` | 只补内置 docx/xlsx/pdf 之外：抽取、OCR、合同发票 | 4 |
+| `code-assistant` | 只补内置 github/codex/TDD 之外：计划、委派、技能工程 | 6 |
+| `life-assistant` | 笔记、训练、游戏、想法 | 10 |
+
+Two hard limits keep a role a kit rather than a dump: **≤10 skills**, **SOUL ≤500 characters**.
 
 Each skill entry carries a one-line reason, so a role explains itself:
 
@@ -47,6 +49,22 @@ Staging both ways: `repo_lib.demote_skill()` parks a skill, `promote_skill()`
 brings it back. Demoted skills leave the catalog, so they also leave the
 skill-audit backlog — audit effort follows real usage.
 
+## Do not duplicate Hermes
+
+Every deployed profile already ships Hermes's bundled skills (`docx`, `xlsx`,
+`pdf`, `github`, `codex`, `obsidian`, `himalaya`, `claude-design`, …). A repo copy
+under the same name is duplication plus drift, so the repo does not keep one:
+
+```bash
+python3 scripts/sync_bundled.py          # snapshot names from .bundled_manifest
+python3 scripts/sync_bundled.py --check  # fail when the snapshot is stale
+```
+
+`catalog/bundled-names.json` is the snapshot. `validate_repo.py` fails when a role
+mounts a name in it or a staged copy carries one, and `role_skill_scout.py`
+refuses to stage such candidates. Run `sync_bundled.py` after a Hermes upgrade
+and drop anything newly shadowed.
+
 ## Directory layout
 
 ```text
@@ -55,6 +73,7 @@ skill-audit backlog — audit effort follows real usage.
 |   |-- common.json          Skills every role gets (empty by design)
 |   |-- skills.json          Generated inventory of deployable skills
 |   |-- staging.json         Every parked skill, with state and provenance
+|   |-- bundled-names.json   Names Hermes already ships; never duplicated here
 |   |-- scout-queries.json   Per-role search terms for the scout
 |   `-- skill-sources.jsonl  Append-only provenance trail
 |-- roles/<role>/
@@ -66,7 +85,7 @@ skill-audit backlog — audit effort follows real usage.
 |-- assets/                  Non-skill material kept on purpose (design refs)
 |-- souls/*.md               Named reusable SOUL options
 |-- schemas/                 Role and skill contracts
-|-- scripts/                 deploy, import, scout, promote, rebuild, validate
+|-- scripts/                 deploy, import, scout, promote, rebuild, validate, sync-bundled
 `-- tests/
 ```
 
@@ -122,10 +141,12 @@ and promoting stays a human decision. Queries may be plain strings or
 
 ```bash
 ./scripts/rebuild_catalog.py
+python3 scripts/sync_bundled.py --check
 ./scripts/validate_repo.py --check-generated
 python3 -m unittest discover -s tests
 ```
 
-Validation covers: role/skill ids, duplicate install names, SOUL presence,
-`status` values, every `skills/` entry having an owner, and staging
-entries matching directories on disk.
+Validation covers: role/skill ids, duplicate install names, SOUL presence and the
+500-character cap, the 10-skill cap, `status` values, every `skills/` entry having
+an owner, staging entries matching directories on disk, and no copy of a bundled
+Hermes skill anywhere in the repo.

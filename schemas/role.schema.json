@@ -30,6 +30,7 @@
         "skills": {
           "type": "array",
           "uniqueItems": true,
+          "maxItems": 10,
           "items": {
             "oneOf": [
               {

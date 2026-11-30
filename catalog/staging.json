@@ -13,16 +13,6 @@
       "path": "staging/design/accessibility-a11y",
       "state": "scout"
     },
-    "design/claude-design": {
-      "at": "20261130T163504Z",
-      "note": "未挂载：等有角色需要时 promote",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "staging/design/claude-design",
-      "state": "curated"
-    },
     "design/figma-code-connect-components": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -79,16 +69,6 @@
         "type": "vendor"
       },
       "path": "staging/design/pixel-art",
-      "state": "curated"
-    },
-    "design/touchdesigner-mcp": {
-      "at": "20261130T163504Z",
-      "note": "未挂载：等有角色需要时 promote",
-      "origin": {
-        "note": "Migrated into the domain layout.",
-        "type": "vendor"
-      },
-      "path": "staging/design/touchdesigner-mcp",
       "state": "curated"
     },
     "design/web-artifacts-builder": {
@@ -521,6 +501,36 @@
       "path": "staging/education/vocabulary-tiering-tool",
       "state": "curated"
     },
+    "engineering/github-workflows": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/github-workflows",
+      "state": "curated"
+    },
+    "engineering/software-development": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/software-development",
+      "state": "curated"
+    },
+    "engineering/writing-plans": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/writing-plans",
+      "state": "curated"
+    },
     "finance/dividend-growth-pullback-screener": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -532,6 +542,116 @@
       },
       "path": "staging/finance/dividend-growth-pullback-screener",
       "state": "scout"
+    },
+    "finance/earnings-call-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/earnings-call-analysis",
+      "state": "curated"
+    },
+    "finance/esg-screener": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/esg-screener",
+      "state": "curated"
+    },
+    "finance/event-driven-detector": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/event-driven-detector",
+      "state": "curated"
+    },
+    "finance/fundamental-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/fundamental-analysis",
+      "state": "curated"
+    },
+    "finance/high-dividend-strategy": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/high-dividend-strategy",
+      "state": "curated"
+    },
+    "finance/insider-trading": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/insider-trading",
+      "state": "curated"
+    },
+    "finance/insider-trading-analyzer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/insider-trading-analyzer",
+      "state": "curated"
+    },
+    "finance/portfolio-optimization": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/portfolio-optimization",
+      "state": "curated"
+    },
+    "finance/risk-adjusted-return-optimizer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/risk-adjusted-return-optimizer",
+      "state": "curated"
+    },
+    "finance/sentiment-reality-gap": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/sentiment-reality-gap",
+      "state": "curated"
+    },
+    "finance/small-cap-growth-identifier": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/small-cap-growth-identifier",
+      "state": "curated"
     },
     "finance/stock-dividend": {
       "at": "20261130T163504Z",
@@ -556,6 +676,46 @@
       },
       "path": "staging/finance/stock-dividend-aisa",
       "state": "scout"
+    },
+    "finance/stock-eval": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/stock-eval",
+      "state": "curated"
+    },
+    "finance/suitability-report-generator": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/suitability-report-generator",
+      "state": "curated"
+    },
+    "finance/tech-hype-vs-fundamentals": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/tech-hype-vs-fundamentals",
+      "state": "curated"
+    },
+    "finance/technical-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/technical-analysis",
+      "state": "curated"
     },
     "finance/value-dividend-screener": {
       "at": "20261130T163504Z",
@@ -605,6 +765,16 @@
       "path": "staging/health/fitness-agent",
       "state": "scout"
     },
+    "health/fitness-encyclopedia": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/health/fitness-encyclopedia",
+      "state": "curated"
+    },
     "health/fitness-training-engineering": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -640,6 +810,26 @@
       },
       "path": "staging/health/strength-training-recording-summary",
       "state": "scout"
+    },
+    "health/workout-track": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/health/workout-track",
+      "state": "curated"
+    },
+    "knowledge/brainrepo": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/knowledge/brainrepo",
+      "state": "curated"
     },
     "knowledge/claude-obsidian": {
       "at": "20261130T163504Z",
@@ -689,6 +879,16 @@
       "path": "staging/knowledge/obsidian-assistant",
       "state": "scout"
     },
+    "knowledge/zettelkasten-note-tool": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/knowledge/zettelkasten-note-tool",
+      "state": "curated"
+    },
     "productivity/browser-control": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -727,6 +927,26 @@
         "type": "local"
       },
       "path": "staging/productivity/webhook-subscriptions",
+      "state": "curated"
+    },
+    "shared/ai-socratic-dialogue-designer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/shared/ai-socratic-dialogue-designer",
+      "state": "curated"
+    },
+    "shared/ideation": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/shared/ideation",
       "state": "curated"
     }
   }

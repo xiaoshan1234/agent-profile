@@ -10,10 +10,13 @@ from typing import List, Optional
 
 from rebuild_catalog import rebuild
 from repo_lib import (
+    MAX_ROLE_SKILLS,
+    MAX_SOUL_CHARS,
     PROFILE_RE,
     RepoError,
     STAGING_DIR,
     STAGING_STATES,
+    bundled_names,
     catalog_skills,
     common_skill_ids,
     ensure_unique_installed_names,
@@ -31,6 +34,7 @@ def validate(root: Path, *, check_generated: bool) -> int:
     errors: List[str] = []
     catalog = catalog_skills(root)
     common = common_skill_ids(root)
+    builtin = bundled_names(root)
     if len(common) != len(set(common)):
         errors.append("catalog/common.json contains duplicate skill ids")
 
@@ -58,6 +62,18 @@ def validate(root: Path, *, check_generated: bool) -> int:
                     errors.append(f"{role}: unknown skill id {skill_id}")
                 if manifest.get("schema") == 2 and "/" not in skill_id:
                     errors.append(f"{role}: schema-v2 skill ids must be <domain>/<name>")
+                entry = catalog.get(skill_id) or {}
+                installed_as = str(entry.get("installed_as") or skill_id.split("/")[-1])
+                if installed_as in builtin:
+                    errors.append(
+                        f"{role}: {skill_id} duplicates Hermes built-in skill "
+                        f"'{installed_as}'; drop the repo copy and rely on Hermes"
+                    )
+            if len(manifest.get("skills", [])) > MAX_ROLE_SKILLS:
+                errors.append(
+                    f"{role}: {len(manifest['skills'])} skills mounted; "
+                    f"a role keeps at most {MAX_ROLE_SKILLS}"
+                )
             selected = selected_skill_ids(root, role)
             entries = [
                 (skill_id, resolve_catalog_entry(root, catalog, skill_id))
@@ -66,21 +82,27 @@ def validate(root: Path, *, check_generated: bool) -> int:
             ]
             ensure_unique_installed_names(entries)
             soul = manifest.get("soul", {})
+
+            def check_soul(target: Path, label: str) -> None:
+                if not target.is_file():
+                    errors.append(f"{role}: missing SOUL {label} {target}")
+                    return
+                chars = len(target.read_text(encoding="utf-8", errors="ignore"))
+                if chars > MAX_SOUL_CHARS:
+                    errors.append(
+                        f"{role}: {target.name} is {chars} chars; keep a SOUL under "
+                        f"{MAX_SOUL_CHARS}"
+                    )
+
             if isinstance(soul, str):
-                path = role_dir / soul
-                if not path.is_file():
-                    errors.append(f"{role}: missing SOUL file {path}")
+                check_soul(role_dir / soul, "file")
             elif not isinstance(soul, dict):
                 errors.append(f"{role}: soul must be a path string or legacy object")
             elif soul.get("mode") == "file":
-                path = role_dir / str(soul.get("file", ""))
-                if not path.is_file():
-                    errors.append(f"{role}: missing SOUL file {path}")
+                check_soul(role_dir / str(soul.get("file", "")), "file")
             elif soul.get("mode") == "compose":
                 for file_value in soul.get("files", []):
-                    path = role_dir / str(file_value)
-                    if not path.is_file():
-                        errors.append(f"{role}: missing SOUL input {path}")
+                    check_soul(role_dir / str(file_value), "input")
         except RepoError as exc:
             errors.append(str(exc))
 
@@ -130,6 +152,8 @@ def validate(root: Path, *, check_generated: bool) -> int:
             errors.append(f"staging {skill_id}: also present in skills/ catalog")
         if skill_id in mounted:
             errors.append(f"staging {skill_id}: mounted by a role; promote it to skills/")
+        if skill_id.split("/")[-1] in builtin:
+            errors.append(f"staging {skill_id}: duplicates Hermes built-in; delete the copy")
     for skill_id in sorted(on_disk - set(staged)):
         errors.append(f"staging {skill_id}: directory has no catalog/staging.json entry")
 

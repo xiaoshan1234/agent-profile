@@ -1,107 +1,47 @@
 {
-  "description": "Equity research first, personal cash flow second; no orders, no tax filing.",
+  "description": "投研为主、个人理财为辅：选股、财报、估值、持仓体检与现金流。",
   "name": "finance-assistant",
   "schema": 2,
   "skills": [
-    {
-      "id": "finance/stock-watcher",
-      "why": "A股自选股实时行情，日常盯盘入口"
-    },
     {
       "id": "finance/findata-toolkit-cn",
       "why": "A股/海外行情与财务数据取数底座"
     },
     {
+      "id": "finance/stock-watcher",
+      "why": "自选股实时行情，日常盯盘入口"
+    },
+    {
       "id": "finance/financial-statement-analyzer",
-      "why": "单只A股财报深度体检，识别盈利质量与造假风险"
-    },
-    {
-      "id": "finance/fundamental-analysis",
-      "why": "美股基本面分析"
-    },
-    {
-      "id": "finance/stock-eval",
-      "why": "美股综合估值评估"
-    },
-    {
-      "id": "finance/technical-analysis",
-      "why": "美股技术面择时"
-    },
-    {
-      "id": "finance/dcf-valuation",
-      "why": "DCF 内在价值建模"
-    },
-    {
-      "id": "finance/earnings-call-analysis",
-      "why": "电话会文本情绪与管理层语气"
-    },
-    {
-      "id": "finance/esg-screener",
-      "why": "ESG 视角筛选 A 股"
-    },
-    {
-      "id": "finance/event-driven-detector",
-      "why": "并购回购等事件驱动机会"
-    },
-    {
-      "id": "finance/sentiment-reality-gap",
-      "why": "超跌错杀的逆向机会"
-    },
-    {
-      "id": "finance/sector-rotation-detector",
-      "why": "行业轮动与板块配置"
-    },
-    {
-      "id": "finance/quant-factor-screener",
-      "why": "多因子系统化筛选"
+      "why": "单公司财报体检，识别盈利质量与造假"
     },
     {
       "id": "finance/undervalued-stock-screener",
       "why": "低估值价值股扫描"
     },
     {
-      "id": "finance/small-cap-growth-identifier",
-      "why": "小盘高成长公司挖掘"
+      "id": "finance/quant-factor-screener",
+      "why": "多因子系统化筛选"
     },
     {
-      "id": "finance/tech-hype-vs-fundamentals",
-      "why": "科技股泡沫与基本面背离"
+      "id": "finance/dcf-valuation",
+      "why": "DCF 内在价值建模"
     },
     {
-      "id": "finance/high-dividend-strategy",
-      "why": "A股红利策略与可持续性"
-    },
-    {
-      "id": "finance/portfolio-optimization",
-      "why": "组合构建、优化与再平衡"
+      "id": "finance/sector-rotation-detector",
+      "why": "行业轮动与板块配置"
     },
     {
       "id": "finance/portfolio-health-check",
       "why": "现有持仓风险体检"
     },
     {
-      "id": "finance/risk-adjusted-return-optimizer",
-      "why": "按资金与风险偏好做资产配置"
-    },
-    {
-      "id": "finance/insider-trading",
-      "why": "美股内部人交易跟踪"
-    },
-    {
-      "id": "finance/insider-trading-analyzer",
-      "why": "A股董监高增减持信号"
-    },
-    {
-      "id": "finance/suitability-report-generator",
-      "why": "投资理由与风险披露留痕"
-    },
-    {
       "id": "finance/personal-budget-planning",
-      "why": "个人现金流、预算与应急金规划"
+      "why": "现金流、预算与应急金"
     },
     {
       "id": "finance/spending-audit",
-      "why": "流水归类与订阅审计，找漏水点"
+      "why": "流水归类与订阅审计"
     }
   ],
   "soul": "SOUL.md",

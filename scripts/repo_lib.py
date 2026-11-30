@@ -21,6 +21,10 @@ STAGING_MANIFEST = ("catalog", "staging.json")
 STAGING_STATES = {"curated", "scout"}
 ROLE_STATES = {"active", "draft"}
 SKILL_ENTRY_FIELDS = {"id", "why"}
+# A role is a short, deliberate kit — long lists stop being a role.
+MAX_ROLE_SKILLS = 10
+MAX_SOUL_CHARS = 500
+BUNDLED_NAMES = ("catalog", "bundled-names.json")
 
 
 class RepoError(RuntimeError):
@@ -228,6 +232,18 @@ def selected_skill_ids(root: Path, role: str) -> List[str]:
         if skill_id not in ordered:
             ordered.append(skill_id)
     return ordered
+
+
+def bundled_names(root: Path) -> set[str]:
+    """Skill names Hermes ships with; the repo must not duplicate them."""
+    path = root.joinpath(*BUNDLED_NAMES)
+    if not path.is_file():
+        return set()
+    data = load_json(path)
+    names = data.get("names", [])
+    if not isinstance(names, list):
+        raise RepoError(f"{path} names must be a list")
+    return {str(name) for name in names}
 
 
 def staging_manifest(root: Path) -> Dict[str, Any]:

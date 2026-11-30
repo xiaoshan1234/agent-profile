@@ -26,6 +26,10 @@ Schema-v2 roles reference their SOUL directly and give every skill a reason:
 }
 ```
 
+Two limits are enforced by `validate_repo.py`: at most 10 skills per role, and a
+SOUL of at most 500 characters. Skills Hermes already ships (`catalog/bundled-names.json`)
+must not be mounted here.
+
 After changing a role manifest or the skill catalog, regenerate indexes:
 
 ```bash
