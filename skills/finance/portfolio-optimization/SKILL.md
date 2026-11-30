@@ -1,7 +1,7 @@
 ---
 name: portfolio-optimization
 version: "26.6"
-description: Use when a user asks to build, optimize, backtest, rebalance, or analyze a stock portfolio with Mean-CVaR, Mean-Variance/SOCP variance caps, efficient frontiers, scenario generation, or NVIDIA cuOpt.
+description: 用户要构建/优化/回测/再平衡股票组合时：Mean-CVaR、有效前沿、cuOpt
 license: Apache-2.0
 metadata:
   author: Jake Goldberg <jgoldberg@nvidia.com>
