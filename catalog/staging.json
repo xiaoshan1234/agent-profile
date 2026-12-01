@@ -83,6 +83,30 @@
       "path": "staging/design/web-artifacts-builder",
       "state": "scout"
     },
+    "documents/meeting-minutes": {
+      "at": "20261201T010417Z",
+      "note": "role office-assistant · score 4",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/meeting-minutes",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/documents/meeting-minutes",
+      "state": "scout"
+    },
+    "documents/meeting-minutes-taker": {
+      "at": "20261201T010408Z",
+      "note": "role office-assistant · score 4",
+      "origin": {
+        "note": "scout:skills-sh/daymade/claude-code-skills/meeting-minutes-taker",
+        "type": "vendor",
+        "url": "https://github.com/daymade/claude-code-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/documents/meeting-minutes-taker",
+      "state": "scout"
+    },
     "documents/ocr-document-processor": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -501,6 +525,30 @@
       "path": "staging/education/vocabulary-tiering-tool",
       "state": "curated"
     },
+    "engineering/create-pr": {
+      "at": "20261201T010421Z",
+      "note": "role code-assistant · score 4",
+      "origin": {
+        "note": "scout:create-pr",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/create-pr",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/create-pr",
+      "state": "scout"
+    },
+    "engineering/git-commit": {
+      "at": "20261201T010405Z",
+      "note": "role code-assistant · score 5",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/git-commit",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/git-commit",
+      "state": "scout"
+    },
     "engineering/github-workflows": {
       "at": "20261130T164731Z",
       "note": "超出一角色 10 个上限，留库待用",
@@ -530,6 +578,30 @@
       },
       "path": "staging/engineering/writing-plans",
       "state": "curated"
+    },
+    "finance/a-share-dcf-valuation": {
+      "at": "20261201T010352Z",
+      "note": "role finance-assistant · score 5",
+      "origin": {
+        "note": "scout:a-share-dcf-valuation",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/a-share-dcf-valuation",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/a-share-dcf-valuation",
+      "state": "scout"
+    },
+    "finance/budget-expense-tracker": {
+      "at": "20261201T010356Z",
+      "note": "role finance-assistant · score 5",
+      "origin": {
+        "note": "scout:afrexai-budget-tracker",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/afrexai-budget-tracker",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/budget-expense-tracker",
+      "state": "scout"
     },
     "finance/dividend-growth-pullback-screener": {
       "at": "20261130T163504Z",
