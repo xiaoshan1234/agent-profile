@@ -52,7 +52,7 @@
       "source": "file"
     },
     "engineering/autonomous-coding-agents": {
-      "description": "Delegate coding tasks to autonomous CLI agents: Claude Code, OpenAI Codex, and OpenCode.",
+      "description": "Delegate coding work to Claude Code, Codex, or OpenCode CLI.",
       "domain": "engineering",
       "installed_as": "autonomous-coding-agents",
       "origin": {

@@ -1,6 +1,6 @@
 ---
 name: autonomous-coding-agents
-description: "Delegate coding tasks to autonomous CLI agents: Claude Code, OpenAI Codex, and OpenCode."
+description: "Delegate coding work to Claude Code, Codex, or OpenCode CLI."
 version: 1.0.0
 author: Hermes Agent
 license: MIT
