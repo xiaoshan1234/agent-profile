@@ -549,6 +549,18 @@
       "path": "staging/engineering/git-commit",
       "state": "scout"
     },
+    "engineering/github-actions-pr-gate-health-audit": {
+      "at": "20261202T010157Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:github-actions-pr-gate-health-audit",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/github-actions-pr-gate-health-audit",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/github-actions-pr-gate-health-audit",
+      "state": "scout"
+    },
     "engineering/github-workflows": {
       "at": "20261130T164731Z",
       "note": "超出一角色 10 个上限，留库待用",
@@ -558,6 +570,18 @@
       },
       "path": "staging/engineering/github-workflows",
       "state": "curated"
+    },
+    "engineering/mergeiq-automatically-score-prioritise-p": {
+      "at": "20261202T010202Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:mergeiq",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/mergeiq",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/mergeiq-automatically-score-prioritise-p",
+      "state": "scout"
     },
     "engineering/software-development": {
       "at": "20261130T164731Z",
@@ -913,6 +937,18 @@
         "via": "clawhub"
       },
       "path": "staging/knowledge/claude-obsidian",
+      "state": "scout"
+    },
+    "knowledge/habit-quest-logger": {
+      "at": "20261202T010123Z",
+      "note": "role life-assistant · score 3",
+      "origin": {
+        "note": "scout:habit-quest-logger",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/habit-quest-logger",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/habit-quest-logger",
       "state": "scout"
     },
     "knowledge/notes-sync-cli-free": {
