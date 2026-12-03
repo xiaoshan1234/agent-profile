@@ -298,7 +298,7 @@
       "source": "file"
     },
     "shared/ai-hallucination-fact-check-protocol": {
-      "description": "Design a fact-checking protocol for AI-generated text, extending SIFT with AI-specific adaptations for hallucination detection. Use when students need to verify AI claims and citations.",
+      "description": "SIFT-based fact-check protocol for AI hallucinations.",
       "domain": "shared",
       "installed_as": "ai-hallucination-fact-check-protocol",
       "origin": {

@@ -1,9 +1,7 @@
 ---
 # AGENT SKILLS STANDARD FIELDS (v2)
 name: ai-hallucination-fact-check-protocol
-description: "Design a fact-checking protocol for AI-generated text, extending SIFT with AI-specific adaptations for hallucination detection. Use when students need to verify AI claims and citations."
-disable-model-invocation: false
-user-invocable: true
+description: "SIFT-based fact-check protocol for AI hallucinations."
 effort: medium
 
 # EXISTING FIELDS
