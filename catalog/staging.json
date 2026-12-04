@@ -1,1085 +1,1121 @@
 {
- "schema": 1,
- "skills": {
-  "design/accessibility-a11y": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/mindrally/skills/accessibility-a11y",
-    "type": "vendor",
-    "url": "https://github.com/mindrally/skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/design/accessibility-a11y",
-   "state": "scout"
-  },
-  "design/figma-code-connect-components": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:openai/skills/skills/.curated/figma-code-connect-components",
-    "type": "vendor",
-    "url": "https://github.com/openai/skills",
-    "via": "github"
-   },
-   "path": "staging/design/figma-code-connect-components",
-   "state": "scout"
-  },
-  "design/figma-create-design-system-rules": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/openai/skills/figma-create-design-system-rules",
-    "type": "vendor",
-    "url": "https://github.com/openai/skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/design/figma-create-design-system-rules",
-   "state": "scout"
-  },
-  "design/figma-generate-design": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/openai/skills/figma-generate-design",
-    "type": "vendor",
-    "url": "https://github.com/openai/skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/design/figma-generate-design",
-   "state": "scout"
-  },
-  "design/figma-implement-design": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/openai/skills/figma-implement-design",
-    "type": "vendor",
-    "url": "https://github.com/openai/skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/design/figma-implement-design",
-   "state": "scout"
-  },
-  "design/pixel-art": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/design/pixel-art",
-   "state": "curated"
-  },
-  "design/web-artifacts-builder": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:anthropics/skills/skills/web-artifacts-builder",
-    "type": "vendor",
-    "url": "https://github.com/anthropics/skills",
-    "via": "github"
-   },
-   "path": "staging/design/web-artifacts-builder",
-   "state": "scout"
-  },
-  "documents/meeting-minutes": {
-   "at": "20261201T010417Z",
-   "note": "role office-assistant · score 4",
-   "origin": {
-    "note": "scout:skills-sh/github/awesome-copilot/meeting-minutes",
-    "type": "vendor",
-    "url": "https://github.com/github/awesome-copilot",
-    "via": "skills.sh"
-   },
-   "path": "staging/documents/meeting-minutes",
-   "state": "scout"
-  },
-  "documents/meeting-minutes-taker": {
-   "at": "20261201T010408Z",
-   "note": "role office-assistant · score 4",
-   "origin": {
-    "note": "scout:skills-sh/daymade/claude-code-skills/meeting-minutes-taker",
-    "type": "vendor",
-    "url": "https://github.com/daymade/claude-code-skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/documents/meeting-minutes-taker",
-   "state": "scout"
-  },
-  "documents/ocr-document-processor": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/dkyazzentwatwa/chatgpt-skills/ocr-document-processor",
-    "type": "vendor",
-    "url": "https://github.com/dkyazzentwatwa/chatgpt-skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/documents/ocr-document-processor",
-   "state": "scout"
-  },
-  "documents/ocr-local-no-api-key": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ocr-local",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ocr-local",
-    "via": "clawhub"
-   },
-   "path": "staging/documents/ocr-local-no-api-key",
-   "state": "scout"
-  },
-  "documents/ocr-local-v2": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ocr-local-v2",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ocr-local-v2",
-    "via": "clawhub"
-   },
-   "path": "staging/documents/ocr-local-v2",
-   "state": "scout"
-  },
-  "documents/ocr-locally": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ocr-locally",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ocr-locally",
-    "via": "clawhub"
-   },
-   "path": "staging/documents/ocr-locally",
-   "state": "scout"
-  },
-  "documents/ocr-test": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ocr-skill-test",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ocr-skill-test",
-    "via": "clawhub"
-   },
-   "path": "staging/documents/ocr-test",
-   "state": "scout"
-  },
-  "documents/ocr-with-python": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ocr-python",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ocr-python",
-    "via": "clawhub"
-   },
-   "path": "staging/documents/ocr-with-python",
-   "state": "scout"
-  },
-  "education/academic-language-sentence-frame-generator": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/academic-language-sentence-frame-generator",
-   "state": "curated"
-  },
-  "education/daily-english-speaking-practice": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:daily-english-speaking-practice",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/daily-english-speaking-practice",
-    "via": "clawhub"
-   },
-   "path": "staging/education/daily-english-speaking-practice",
-   "state": "scout"
-  },
-  "education/english-speaking-practice": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:english-speaking-practice",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/english-speaking-practice",
-    "via": "clawhub"
-   },
-   "path": "staging/education/english-speaking-practice",
-   "state": "scout"
-  },
-  "education/english-speaking-writing-coach": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:language-tutor-en",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/language-tutor-en",
-    "via": "clawhub"
-   },
-   "path": "staging/education/english-speaking-writing-coach",
-   "state": "scout"
-  },
-  "education/esl-ep-grader": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:esl-ep-grader",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/esl-ep-grader",
-    "via": "clawhub"
-   },
-   "path": "staging/education/esl-ep-grader",
-   "state": "scout"
-  },
-  "education/fluent-db-updater": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-db-updater",
-   "state": "curated"
-  },
-  "education/fluent-feedback-formatter": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-feedback-formatter",
-   "state": "curated"
-  },
-  "education/fluent-learn": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-learn",
-   "state": "curated"
-  },
-  "education/fluent-progress": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-progress",
-   "state": "curated"
-  },
-  "education/fluent-reading": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-reading",
-   "state": "curated"
-  },
-  "education/fluent-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-review",
-   "state": "curated"
-  },
-  "education/fluent-session-analyzer": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-session-analyzer",
-   "state": "curated"
-  },
-  "education/fluent-setup": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-setup",
-   "state": "curated"
-  },
-  "education/fluent-sm2-calculator": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-sm2-calculator",
-   "state": "curated"
-  },
-  "education/fluent-speaking": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-speaking",
-   "state": "curated"
-  },
-  "education/fluent-vocab": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-vocab",
-   "state": "curated"
-  },
-  "education/fluent-writing": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/fluent-writing",
-   "state": "curated"
-  },
-  "education/grammar-checker": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:grammar-checker",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/grammar-checker",
-    "via": "clawhub"
-   },
-   "path": "staging/education/grammar-checker",
-   "state": "scout"
-  },
-  "education/grammar-checker-ama": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:grammar-checker-ama",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/grammar-checker-ama",
-    "via": "clawhub"
-   },
-   "path": "staging/education/grammar-checker-ama",
-   "state": "scout"
-  },
-  "education/ielts-grading-skill": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ielts-grading",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ielts-grading",
-    "via": "clawhub"
-   },
-   "path": "staging/education/ielts-grading-skill",
-   "state": "scout"
-  },
-  "education/ielts-listening-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-listening-review",
-   "state": "curated"
-  },
-  "education/ielts-mock-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-mock-review",
-   "state": "curated"
-  },
-  "education/ielts-practice": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-practice",
-   "state": "curated"
-  },
-  "education/ielts-reading-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-reading-review",
-   "state": "curated"
-  },
-  "education/ielts-speaking-coach": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-speaking-coach",
-   "state": "curated"
-  },
-  "education/ielts-speaking-mock-exam": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:ielts-speaking-mock-exam",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/ielts-speaking-mock-exam",
-    "via": "clawhub"
-   },
-   "path": "staging/education/ielts-speaking-mock-exam",
-   "state": "scout"
-  },
-  "education/ielts-study-plan": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-study-plan",
-   "state": "curated"
-  },
-  "education/ielts-vocabulary-coach": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-vocabulary-coach",
-   "state": "curated"
-  },
-  "education/ielts-writing-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/ielts-writing-review",
-   "state": "curated"
-  },
-  "education/language-demand-analyser": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/language-demand-analyser",
-   "state": "curated"
-  },
-  "education/scaffolded-task-modifier": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/scaffolded-task-modifier",
-   "state": "curated"
-  },
-  "education/sheltered-instruction-lesson-modifier": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/sheltered-instruction-lesson-modifier",
-   "state": "curated"
-  },
-  "education/vocabulary-tiering-tool": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "vendor"
-   },
-   "path": "staging/education/vocabulary-tiering-tool",
-   "state": "curated"
-  },
-  "engineering/codebase-argus": {
-   "at": "20261203T010109Z",
-   "note": "role code-assistant · score 3",
-   "origin": {
-    "note": "scout:codebase-argus",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/codebase-argus",
-    "via": "clawhub"
-   },
-   "path": "staging/engineering/codebase-argus",
-   "state": "scout"
-  },
-  "engineering/create-pr": {
-   "at": "20261201T010421Z",
-   "note": "role code-assistant · score 4",
-   "origin": {
-    "note": "scout:create-pr",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/create-pr",
-    "via": "clawhub"
-   },
-   "path": "staging/engineering/create-pr",
-   "state": "scout"
-  },
-  "engineering/git-commit": {
-   "at": "20261201T010405Z",
-   "note": "role code-assistant · score 5",
-   "origin": {
-    "note": "scout:skills-sh/github/awesome-copilot/git-commit",
-    "type": "vendor",
-    "url": "https://github.com/github/awesome-copilot",
-    "via": "skills.sh"
-   },
-   "path": "staging/engineering/git-commit",
-   "state": "scout"
-  },
-  "engineering/github-actions-pr-gate-health-audit": {
-   "at": "20261202T010157Z",
-   "note": "role code-assistant · score 3",
-   "origin": {
-    "note": "scout:github-actions-pr-gate-health-audit",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/github-actions-pr-gate-health-audit",
-    "via": "clawhub"
-   },
-   "path": "staging/engineering/github-actions-pr-gate-health-audit",
-   "state": "scout"
-  },
-  "engineering/github-workflows": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/engineering/github-workflows",
-   "state": "curated"
-  },
-  "engineering/mergeiq-automatically-score-prioritise-p": {
-   "at": "20261202T010202Z",
-   "note": "role code-assistant · score 3",
-   "origin": {
-    "note": "scout:mergeiq",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/mergeiq",
-    "via": "clawhub"
-   },
-   "path": "staging/engineering/mergeiq-automatically-score-prioritise-p",
-   "state": "scout"
-  },
-  "engineering/software-development": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/engineering/software-development",
-   "state": "curated"
-  },
-  "engineering/writing-plans": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/engineering/writing-plans",
-   "state": "curated"
-  },
-  "finance/a-share-dcf-valuation": {
-   "at": "20261201T010352Z",
-   "note": "role finance-assistant · score 5",
-   "origin": {
-    "note": "scout:a-share-dcf-valuation",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/a-share-dcf-valuation",
-    "via": "clawhub"
-   },
-   "path": "staging/finance/a-share-dcf-valuation",
-   "state": "scout"
-  },
-  "finance/budget-expense-tracker": {
-   "at": "20261201T010356Z",
-   "note": "role finance-assistant · score 5",
-   "origin": {
-    "note": "scout:afrexai-budget-tracker",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/afrexai-budget-tracker",
-    "via": "clawhub"
-   },
-   "path": "staging/finance/budget-expense-tracker",
-   "state": "scout"
-  },
-  "finance/dividend-growth-pullback-screener": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/tradermonty/claude-trading-skills/dividend-growth-pullback-screener",
-    "type": "vendor",
-    "url": "https://github.com/tradermonty/claude-trading-skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/finance/dividend-growth-pullback-screener",
-   "state": "scout"
-  },
-  "finance/earnings-call-analysis": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/earnings-call-analysis",
-   "state": "curated"
-  },
-  "finance/esg-screener": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/esg-screener",
-   "state": "curated"
-  },
-  "finance/event-driven-detector": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/event-driven-detector",
-   "state": "curated"
-  },
-  "finance/fundamental-analysis": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/fundamental-analysis",
-   "state": "curated"
-  },
-  "finance/high-dividend-strategy": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/high-dividend-strategy",
-   "state": "curated"
-  },
-  "finance/insider-trading": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/insider-trading",
-   "state": "curated"
-  },
-  "finance/insider-trading-analyzer": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/insider-trading-analyzer",
-   "state": "curated"
-  },
-  "finance/portfolio-optimization": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/portfolio-optimization",
-   "state": "curated"
-  },
-  "finance/risk-adjusted-return-optimizer": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/risk-adjusted-return-optimizer",
-   "state": "curated"
-  },
-  "finance/sentiment-reality-gap": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/sentiment-reality-gap",
-   "state": "curated"
-  },
-  "finance/small-cap-growth-identifier": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/small-cap-growth-identifier",
-   "state": "curated"
-  },
-  "finance/stock-dividend": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:stock-dividend",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/stock-dividend",
-    "via": "clawhub"
-   },
-   "path": "staging/finance/stock-dividend",
-   "state": "scout"
-  },
-  "finance/stock-dividend-aisa": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:stock-dividend-aisa",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/stock-dividend-aisa",
-    "via": "clawhub"
-   },
-   "path": "staging/finance/stock-dividend-aisa",
-   "state": "scout"
-  },
-  "finance/stock-eval": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/stock-eval",
-   "state": "curated"
-  },
-  "finance/suitability-report-generator": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/suitability-report-generator",
-   "state": "curated"
-  },
-  "finance/tech-hype-vs-fundamentals": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/tech-hype-vs-fundamentals",
-   "state": "curated"
-  },
-  "finance/technical-analysis": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/finance/technical-analysis",
-   "state": "curated"
-  },
-  "finance/valuation-calculator": {
-   "at": "20261203T010055Z",
-   "note": "role finance-assistant · score 4",
-   "origin": {
-    "note": "scout:valuation-calculator",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/valuation-calculator",
-    "via": "clawhub"
-   },
-   "path": "staging/finance/valuation-calculator",
-   "state": "scout"
-  },
-  "finance/value-dividend-screener": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:skills-sh/tradermonty/claude-trading-skills/value-dividend-screener",
-    "type": "vendor",
-    "url": "https://github.com/tradermonty/claude-trading-skills",
-    "via": "skills.sh"
-   },
-   "path": "staging/finance/value-dividend-screener",
-   "state": "scout"
-  },
-  "health/build-workout": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:workouter",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/workouter",
-    "via": "clawhub"
-   },
-   "path": "staging/health/build-workout",
-   "state": "scout"
-  },
-  "health/daily-fitness": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:daily-fitness",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/daily-fitness",
-    "via": "clawhub"
-   },
-   "path": "staging/health/daily-fitness",
-   "state": "scout"
-  },
-  "health/fitness-agent": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:fitness-agent",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/fitness-agent",
-    "via": "clawhub"
-   },
-   "path": "staging/health/fitness-agent",
-   "state": "scout"
-  },
-  "health/fitness-encyclopedia": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/health/fitness-encyclopedia",
-   "state": "curated"
-  },
-  "health/fitness-training-engineering": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:afrexai-fitness-engine",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/afrexai-fitness-engine",
-    "via": "clawhub"
-   },
-   "path": "staging/health/fitness-training-engineering",
-   "state": "scout"
-  },
-  "health/fitness-workout-manager": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:fitness-skill",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/fitness-skill",
-    "via": "clawhub"
-   },
-   "path": "staging/health/fitness-workout-manager",
-   "state": "scout"
-  },
-  "health/strength-training-recording-summary": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:strength-training-recording-summary",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/strength-training-recording-summary",
-    "via": "clawhub"
-   },
-   "path": "staging/health/strength-training-recording-summary",
-   "state": "scout"
-  },
-  "health/workout-track": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/health/workout-track",
-   "state": "curated"
-  },
-  "knowledge/brainrepo": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/knowledge/brainrepo",
-   "state": "curated"
-  },
-  "knowledge/claude-obsidian": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:claude-obsidian-kb",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/claude-obsidian-kb",
-    "via": "clawhub"
-   },
-   "path": "staging/knowledge/claude-obsidian",
-   "state": "scout"
-  },
-  "knowledge/habit-quest-logger": {
-   "at": "20261202T010123Z",
-   "note": "role life-assistant · score 3",
-   "origin": {
-    "note": "scout:habit-quest-logger",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/habit-quest-logger",
-    "via": "clawhub"
-   },
-   "path": "staging/knowledge/habit-quest-logger",
-   "state": "scout"
-  },
-  "knowledge/notes-sync-cli-free": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:notes-sync-cli-free",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/notes-sync-cli-free",
-    "via": "clawhub"
-   },
-   "path": "staging/knowledge/notes-sync-cli-free",
-   "state": "scout"
-  },
-  "knowledge/notestore-lab-case-review": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:notestorelab-case-review",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/notestorelab-case-review",
-    "via": "clawhub"
-   },
-   "path": "staging/knowledge/notestore-lab-case-review",
-   "state": "scout"
-  },
-  "knowledge/obsidian-assistant": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "scout:obsidian-assistant",
-    "type": "vendor",
-    "url": "https://clawhub.ai/skills/obsidian-assistant",
-    "via": "clawhub"
-   },
-   "path": "staging/knowledge/obsidian-assistant",
-   "state": "scout"
-  },
-  "knowledge/zettelkasten-note-tool": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/knowledge/zettelkasten-note-tool",
-   "state": "curated"
-  },
-  "productivity/browser-control": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "local"
-   },
-   "path": "staging/productivity/browser-control",
-   "state": "curated"
-  },
-  "productivity/hermes-desktop-plugins": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "local"
-   },
-   "path": "staging/productivity/hermes-desktop-plugins",
-   "state": "curated"
-  },
-  "productivity/omv-manage": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "local"
-   },
-   "path": "staging/productivity/omv-manage",
-   "state": "curated"
-  },
-  "productivity/webhook-subscriptions": {
-   "at": "20261130T163504Z",
-   "note": "未挂载：等有角色需要时 promote",
-   "origin": {
-    "note": "Migrated into the domain layout.",
-    "type": "local"
-   },
-   "path": "staging/productivity/webhook-subscriptions",
-   "state": "curated"
-  },
-  "shared/ai-socratic-dialogue-designer": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/shared/ai-socratic-dialogue-designer",
-   "state": "curated"
-  },
-  "shared/ideation": {
-   "at": "20261130T164731Z",
-   "note": "超出一角色 10 个上限，留库待用",
-   "origin": {
-    "note": "Demoted from skills/.",
-    "type": "local"
-   },
-   "path": "staging/shared/ideation",
-   "state": "curated"
+  "schema": 1,
+  "skills": {
+    "design/accessibility-a11y": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/mindrally/skills/accessibility-a11y",
+        "type": "vendor",
+        "url": "https://github.com/mindrally/skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/design/accessibility-a11y",
+      "state": "scout"
+    },
+    "design/figma-code-connect-components": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:openai/skills/skills/.curated/figma-code-connect-components",
+        "type": "vendor",
+        "url": "https://github.com/openai/skills",
+        "via": "github"
+      },
+      "path": "staging/design/figma-code-connect-components",
+      "state": "scout"
+    },
+    "design/figma-create-design-system-rules": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/openai/skills/figma-create-design-system-rules",
+        "type": "vendor",
+        "url": "https://github.com/openai/skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/design/figma-create-design-system-rules",
+      "state": "scout"
+    },
+    "design/figma-generate-design": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/openai/skills/figma-generate-design",
+        "type": "vendor",
+        "url": "https://github.com/openai/skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/design/figma-generate-design",
+      "state": "scout"
+    },
+    "design/figma-implement-design": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/openai/skills/figma-implement-design",
+        "type": "vendor",
+        "url": "https://github.com/openai/skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/design/figma-implement-design",
+      "state": "scout"
+    },
+    "design/pixel-art": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/design/pixel-art",
+      "state": "curated"
+    },
+    "design/web-artifacts-builder": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:anthropics/skills/skills/web-artifacts-builder",
+        "type": "vendor",
+        "url": "https://github.com/anthropics/skills",
+        "via": "github"
+      },
+      "path": "staging/design/web-artifacts-builder",
+      "state": "scout"
+    },
+    "documents/meeting-minutes": {
+      "at": "20261201T010417Z",
+      "note": "role office-assistant · score 4",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/meeting-minutes",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/documents/meeting-minutes",
+      "state": "scout"
+    },
+    "documents/meeting-minutes-taker": {
+      "at": "20261201T010408Z",
+      "note": "role office-assistant · score 4",
+      "origin": {
+        "note": "scout:skills-sh/daymade/claude-code-skills/meeting-minutes-taker",
+        "type": "vendor",
+        "url": "https://github.com/daymade/claude-code-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/documents/meeting-minutes-taker",
+      "state": "scout"
+    },
+    "documents/ocr-document-processor": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/dkyazzentwatwa/chatgpt-skills/ocr-document-processor",
+        "type": "vendor",
+        "url": "https://github.com/dkyazzentwatwa/chatgpt-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/documents/ocr-document-processor",
+      "state": "scout"
+    },
+    "documents/ocr-local-no-api-key": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ocr-local",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ocr-local",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/ocr-local-no-api-key",
+      "state": "scout"
+    },
+    "documents/ocr-local-v2": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ocr-local-v2",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ocr-local-v2",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/ocr-local-v2",
+      "state": "scout"
+    },
+    "documents/ocr-locally": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ocr-locally",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ocr-locally",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/ocr-locally",
+      "state": "scout"
+    },
+    "documents/ocr-test": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ocr-skill-test",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ocr-skill-test",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/ocr-test",
+      "state": "scout"
+    },
+    "documents/ocr-with-python": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ocr-python",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ocr-python",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/ocr-with-python",
+      "state": "scout"
+    },
+    "education/academic-language-sentence-frame-generator": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/academic-language-sentence-frame-generator",
+      "state": "curated"
+    },
+    "education/daily-english-speaking-practice": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:daily-english-speaking-practice",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/daily-english-speaking-practice",
+        "via": "clawhub"
+      },
+      "path": "staging/education/daily-english-speaking-practice",
+      "state": "scout"
+    },
+    "education/english-speaking-practice": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:english-speaking-practice",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/english-speaking-practice",
+        "via": "clawhub"
+      },
+      "path": "staging/education/english-speaking-practice",
+      "state": "scout"
+    },
+    "education/english-speaking-writing-coach": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:language-tutor-en",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/language-tutor-en",
+        "via": "clawhub"
+      },
+      "path": "staging/education/english-speaking-writing-coach",
+      "state": "scout"
+    },
+    "education/esl-ep-grader": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:esl-ep-grader",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/esl-ep-grader",
+        "via": "clawhub"
+      },
+      "path": "staging/education/esl-ep-grader",
+      "state": "scout"
+    },
+    "education/fluent-db-updater": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-db-updater",
+      "state": "curated"
+    },
+    "education/fluent-feedback-formatter": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-feedback-formatter",
+      "state": "curated"
+    },
+    "education/fluent-learn": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-learn",
+      "state": "curated"
+    },
+    "education/fluent-progress": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-progress",
+      "state": "curated"
+    },
+    "education/fluent-reading": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-reading",
+      "state": "curated"
+    },
+    "education/fluent-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-review",
+      "state": "curated"
+    },
+    "education/fluent-session-analyzer": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-session-analyzer",
+      "state": "curated"
+    },
+    "education/fluent-setup": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-setup",
+      "state": "curated"
+    },
+    "education/fluent-sm2-calculator": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-sm2-calculator",
+      "state": "curated"
+    },
+    "education/fluent-speaking": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-speaking",
+      "state": "curated"
+    },
+    "education/fluent-vocab": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-vocab",
+      "state": "curated"
+    },
+    "education/fluent-writing": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/fluent-writing",
+      "state": "curated"
+    },
+    "education/grammar-checker": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:grammar-checker",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/grammar-checker",
+        "via": "clawhub"
+      },
+      "path": "staging/education/grammar-checker",
+      "state": "scout"
+    },
+    "education/grammar-checker-ama": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:grammar-checker-ama",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/grammar-checker-ama",
+        "via": "clawhub"
+      },
+      "path": "staging/education/grammar-checker-ama",
+      "state": "scout"
+    },
+    "education/ielts-grading-skill": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ielts-grading",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ielts-grading",
+        "via": "clawhub"
+      },
+      "path": "staging/education/ielts-grading-skill",
+      "state": "scout"
+    },
+    "education/ielts-listening-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-listening-review",
+      "state": "curated"
+    },
+    "education/ielts-mock-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-mock-review",
+      "state": "curated"
+    },
+    "education/ielts-practice": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-practice",
+      "state": "curated"
+    },
+    "education/ielts-reading-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-reading-review",
+      "state": "curated"
+    },
+    "education/ielts-speaking-coach": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-speaking-coach",
+      "state": "curated"
+    },
+    "education/ielts-speaking-mock-exam": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:ielts-speaking-mock-exam",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/ielts-speaking-mock-exam",
+        "via": "clawhub"
+      },
+      "path": "staging/education/ielts-speaking-mock-exam",
+      "state": "scout"
+    },
+    "education/ielts-study-plan": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-study-plan",
+      "state": "curated"
+    },
+    "education/ielts-vocabulary-coach": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-vocabulary-coach",
+      "state": "curated"
+    },
+    "education/ielts-writing-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/ielts-writing-review",
+      "state": "curated"
+    },
+    "education/language-demand-analyser": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/language-demand-analyser",
+      "state": "curated"
+    },
+    "education/scaffolded-task-modifier": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/scaffolded-task-modifier",
+      "state": "curated"
+    },
+    "education/sheltered-instruction-lesson-modifier": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/sheltered-instruction-lesson-modifier",
+      "state": "curated"
+    },
+    "education/vocabulary-tiering-tool": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "vendor"
+      },
+      "path": "staging/education/vocabulary-tiering-tool",
+      "state": "curated"
+    },
+    "engineering/codebase-argus": {
+      "at": "20261203T010109Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:codebase-argus",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/codebase-argus",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/codebase-argus",
+      "state": "scout"
+    },
+    "engineering/create-pr": {
+      "at": "20261201T010421Z",
+      "note": "role code-assistant · score 4",
+      "origin": {
+        "note": "scout:create-pr",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/create-pr",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/create-pr",
+      "state": "scout"
+    },
+    "engineering/git-city-3d-github-visualization": {
+      "at": "20261204T010048Z",
+      "note": "role code-assistant · score 4",
+      "origin": {
+        "note": "scout:skills-sh/reason-machines/trending-skills/git-city-3d-github-visualization",
+        "type": "vendor",
+        "url": "https://github.com/reason-machines/trending-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/git-city-3d-github-visualization",
+      "state": "scout"
+    },
+    "engineering/git-commit": {
+      "at": "20261201T010405Z",
+      "note": "role code-assistant · score 5",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/git-commit",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/git-commit",
+      "state": "scout"
+    },
+    "engineering/github-actions-pr-gate-health-audit": {
+      "at": "20261202T010157Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:github-actions-pr-gate-health-audit",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/github-actions-pr-gate-health-audit",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/github-actions-pr-gate-health-audit",
+      "state": "scout"
+    },
+    "engineering/github-workflows": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/github-workflows",
+      "state": "curated"
+    },
+    "engineering/mergeiq-automatically-score-prioritise-p": {
+      "at": "20261202T010202Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:mergeiq",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/mergeiq",
+        "via": "clawhub"
+      },
+      "path": "staging/engineering/mergeiq-automatically-score-prioritise-p",
+      "state": "scout"
+    },
+    "engineering/refactor": {
+      "at": "20261204T010115Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/refactor",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/refactor",
+      "state": "scout"
+    },
+    "engineering/software-development": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/software-development",
+      "state": "curated"
+    },
+    "engineering/writing-plans": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/engineering/writing-plans",
+      "state": "curated"
+    },
+    "finance/a-share-dcf-valuation": {
+      "at": "20261201T010352Z",
+      "note": "role finance-assistant · score 5",
+      "origin": {
+        "note": "scout:a-share-dcf-valuation",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/a-share-dcf-valuation",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/a-share-dcf-valuation",
+      "state": "scout"
+    },
+    "finance/budget-expense-tracker": {
+      "at": "20261201T010356Z",
+      "note": "role finance-assistant · score 5",
+      "origin": {
+        "note": "scout:afrexai-budget-tracker",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/afrexai-budget-tracker",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/budget-expense-tracker",
+      "state": "scout"
+    },
+    "finance/dividend-growth-pullback-screener": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/tradermonty/claude-trading-skills/dividend-growth-pullback-screener",
+        "type": "vendor",
+        "url": "https://github.com/tradermonty/claude-trading-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/finance/dividend-growth-pullback-screener",
+      "state": "scout"
+    },
+    "finance/earnings-call-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/earnings-call-analysis",
+      "state": "curated"
+    },
+    "finance/esg-screener": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/esg-screener",
+      "state": "curated"
+    },
+    "finance/event-driven-detector": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/event-driven-detector",
+      "state": "curated"
+    },
+    "finance/fundamental-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/fundamental-analysis",
+      "state": "curated"
+    },
+    "finance/high-dividend-strategy": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/high-dividend-strategy",
+      "state": "curated"
+    },
+    "finance/insider-trading": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/insider-trading",
+      "state": "curated"
+    },
+    "finance/insider-trading-analyzer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/insider-trading-analyzer",
+      "state": "curated"
+    },
+    "finance/portfolio-optimization": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/portfolio-optimization",
+      "state": "curated"
+    },
+    "finance/risk-adjusted-return-optimizer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/risk-adjusted-return-optimizer",
+      "state": "curated"
+    },
+    "finance/sentiment-reality-gap": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/sentiment-reality-gap",
+      "state": "curated"
+    },
+    "finance/small-cap-growth-identifier": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/small-cap-growth-identifier",
+      "state": "curated"
+    },
+    "finance/stock-dividend": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:stock-dividend",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/stock-dividend",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/stock-dividend",
+      "state": "scout"
+    },
+    "finance/stock-dividend-aisa": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:stock-dividend-aisa",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/stock-dividend-aisa",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/stock-dividend-aisa",
+      "state": "scout"
+    },
+    "finance/stock-eval": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/stock-eval",
+      "state": "curated"
+    },
+    "finance/suitability-report-generator": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/suitability-report-generator",
+      "state": "curated"
+    },
+    "finance/tech-hype-vs-fundamentals": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/tech-hype-vs-fundamentals",
+      "state": "curated"
+    },
+    "finance/technical-analysis": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/finance/technical-analysis",
+      "state": "curated"
+    },
+    "finance/valuation-calculator": {
+      "at": "20261203T010055Z",
+      "note": "role finance-assistant · score 4",
+      "origin": {
+        "note": "scout:valuation-calculator",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/valuation-calculator",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/valuation-calculator",
+      "state": "scout"
+    },
+    "finance/value-dividend-screener": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:skills-sh/tradermonty/claude-trading-skills/value-dividend-screener",
+        "type": "vendor",
+        "url": "https://github.com/tradermonty/claude-trading-skills",
+        "via": "skills.sh"
+      },
+      "path": "staging/finance/value-dividend-screener",
+      "state": "scout"
+    },
+    "health/build-workout": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:workouter",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/workouter",
+        "via": "clawhub"
+      },
+      "path": "staging/health/build-workout",
+      "state": "scout"
+    },
+    "health/daily-fitness": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:daily-fitness",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/daily-fitness",
+        "via": "clawhub"
+      },
+      "path": "staging/health/daily-fitness",
+      "state": "scout"
+    },
+    "health/fitness-agent": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:fitness-agent",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/fitness-agent",
+        "via": "clawhub"
+      },
+      "path": "staging/health/fitness-agent",
+      "state": "scout"
+    },
+    "health/fitness-encyclopedia": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/health/fitness-encyclopedia",
+      "state": "curated"
+    },
+    "health/fitness-training-engineering": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:afrexai-fitness-engine",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/afrexai-fitness-engine",
+        "via": "clawhub"
+      },
+      "path": "staging/health/fitness-training-engineering",
+      "state": "scout"
+    },
+    "health/fitness-workout-manager": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:fitness-skill",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/fitness-skill",
+        "via": "clawhub"
+      },
+      "path": "staging/health/fitness-workout-manager",
+      "state": "scout"
+    },
+    "health/monitor-inventor-mobility-signals-rd": {
+      "at": "20261204T010120Z",
+      "note": "role life-assistant · score 3",
+      "origin": {
+        "note": "scout:monitor-inventor-mobility-signals-rd",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/monitor-inventor-mobility-signals-rd",
+        "via": "clawhub"
+      },
+      "path": "staging/health/monitor-inventor-mobility-signals-rd",
+      "state": "scout"
+    },
+    "health/strength-training-recording-summary": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:strength-training-recording-summary",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/strength-training-recording-summary",
+        "via": "clawhub"
+      },
+      "path": "staging/health/strength-training-recording-summary",
+      "state": "scout"
+    },
+    "health/workout-track": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/health/workout-track",
+      "state": "curated"
+    },
+    "knowledge/brainrepo": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/knowledge/brainrepo",
+      "state": "curated"
+    },
+    "knowledge/claude-obsidian": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:claude-obsidian-kb",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/claude-obsidian-kb",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/claude-obsidian",
+      "state": "scout"
+    },
+    "knowledge/habit-quest-logger": {
+      "at": "20261202T010123Z",
+      "note": "role life-assistant · score 3",
+      "origin": {
+        "note": "scout:habit-quest-logger",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/habit-quest-logger",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/habit-quest-logger",
+      "state": "scout"
+    },
+    "knowledge/notes-sync-cli-free": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:notes-sync-cli-free",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/notes-sync-cli-free",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/notes-sync-cli-free",
+      "state": "scout"
+    },
+    "knowledge/notestore-lab-case-review": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:notestorelab-case-review",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/notestorelab-case-review",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/notestore-lab-case-review",
+      "state": "scout"
+    },
+    "knowledge/obsidian-assistant": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "scout:obsidian-assistant",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/obsidian-assistant",
+        "via": "clawhub"
+      },
+      "path": "staging/knowledge/obsidian-assistant",
+      "state": "scout"
+    },
+    "knowledge/zettelkasten-note-tool": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/knowledge/zettelkasten-note-tool",
+      "state": "curated"
+    },
+    "productivity/browser-control": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "local"
+      },
+      "path": "staging/productivity/browser-control",
+      "state": "curated"
+    },
+    "productivity/hermes-desktop-plugins": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "local"
+      },
+      "path": "staging/productivity/hermes-desktop-plugins",
+      "state": "curated"
+    },
+    "productivity/omv-manage": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "local"
+      },
+      "path": "staging/productivity/omv-manage",
+      "state": "curated"
+    },
+    "productivity/webhook-subscriptions": {
+      "at": "20261130T163504Z",
+      "note": "未挂载：等有角色需要时 promote",
+      "origin": {
+        "note": "Migrated into the domain layout.",
+        "type": "local"
+      },
+      "path": "staging/productivity/webhook-subscriptions",
+      "state": "curated"
+    },
+    "shared/ai-socratic-dialogue-designer": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/shared/ai-socratic-dialogue-designer",
+      "state": "curated"
+    },
+    "shared/ideation": {
+      "at": "20261130T164731Z",
+      "note": "超出一角色 10 个上限，留库待用",
+      "origin": {
+        "note": "Demoted from skills/.",
+        "type": "local"
+      },
+      "path": "staging/shared/ideation",
+      "state": "curated"
+    }
   }
- }
 }
