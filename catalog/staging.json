@@ -83,6 +83,18 @@
       "path": "staging/design/web-artifacts-builder",
       "state": "scout"
     },
+    "documents/meeting-agenda": {
+      "at": "20261205T010054Z",
+      "note": "role office-assistant · score 3",
+      "origin": {
+        "note": "scout:meeting-agenda",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/meeting-agenda",
+        "via": "clawhub"
+      },
+      "path": "staging/documents/meeting-agenda",
+      "state": "scout"
+    },
     "documents/meeting-minutes": {
       "at": "20261201T010417Z",
       "note": "role office-assistant · score 4",
@@ -619,6 +631,30 @@
       "path": "staging/engineering/refactor",
       "state": "scout"
     },
+    "engineering/refactor-method-complexity-reduce": {
+      "at": "20261205T010102Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/refactor-method-complexity-reduce",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/refactor-method-complexity-reduce",
+      "state": "scout"
+    },
+    "engineering/refactor-plan": {
+      "at": "20261205T010109Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:skills-sh/github/awesome-copilot/refactor-plan",
+        "type": "vendor",
+        "url": "https://github.com/github/awesome-copilot",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/refactor-plan",
+      "state": "scout"
+    },
     "engineering/software-development": {
       "at": "20261130T164731Z",
       "note": "超出一角色 10 个上限，留库待用",
@@ -649,6 +685,18 @@
         "via": "clawhub"
       },
       "path": "staging/finance/a-share-dcf-valuation",
+      "state": "scout"
+    },
+    "finance/budget": {
+      "at": "20261205T010050Z",
+      "note": "role finance-assistant · score 3",
+      "origin": {
+        "note": "scout:budget-pro",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/budget-pro",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/budget",
       "state": "scout"
     },
     "finance/budget-expense-tracker": {
@@ -684,6 +732,18 @@
       },
       "path": "staging/finance/earnings-call-analysis",
       "state": "curated"
+    },
+    "finance/earnings-call-processor": {
+      "at": "20261205T010139Z",
+      "note": "role finance-assistant · score 3",
+      "origin": {
+        "note": "scout:earnings-call-processor",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/earnings-call-processor",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/earnings-call-processor",
+      "state": "scout"
     },
     "finance/esg-screener": {
       "at": "20261130T164731Z",
@@ -1056,6 +1116,18 @@
       },
       "path": "staging/knowledge/zettelkasten-note-tool",
       "state": "curated"
+    },
+    "media/podcast-automation": {
+      "at": "20261205T010145Z",
+      "note": "role life-assistant · score 3",
+      "origin": {
+        "note": "scout:podcast-automation",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/podcast-automation",
+        "via": "clawhub"
+      },
+      "path": "staging/media/podcast-automation",
+      "state": "scout"
     },
     "productivity/browser-control": {
       "at": "20261130T163504Z",
