@@ -745,6 +745,18 @@
       "path": "staging/finance/earnings-call-processor",
       "state": "scout"
     },
+    "finance/earnings-quality-reviewer": {
+      "at": "20261206T011644Z",
+      "note": "role finance-assistant · score 3",
+      "origin": {
+        "note": "scout:earnings-quality-reviewer",
+        "type": "vendor",
+        "url": "https://clawhub.ai/skills/earnings-quality-reviewer",
+        "via": "clawhub"
+      },
+      "path": "staging/finance/earnings-quality-reviewer",
+      "state": "scout"
+    },
     "finance/esg-screener": {
       "at": "20261130T164731Z",
       "note": "超出一角色 10 个上限，留库待用",
