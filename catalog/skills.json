@@ -132,7 +132,7 @@
       "source": "file"
     },
     "finance/portfolio-health-check": {
-      "description": "诊断现有投资组合的风险和低效问题。当用户要求审查、审计或压力测试其当前持仓，评估组合集中度，检查因子暴露，评估相关性风险，识别隐性偏移，或获取其已有组合的改进建议时使用此技能。",
+      "description": "审查现有投资组合的集中度、因子暴露与压力测试，给出改进建议。",
       "domain": "finance",
       "installed_as": "portfolio-health-check",
       "origin": {
@@ -143,7 +143,7 @@
       "source": "file"
     },
     "finance/quant-factor-screener": {
-      "description": "使用正式因子模型进行系统化多因子A股筛选，识别具有有利因子暴露的个股。当用户询问因子投资、多因子筛选、价值/动量/质量因子分析、因子打分、因子择时、Smart Beta策略、量化选股或基于学术因子的系统化选股时使用此技能。",
+      "description": "用户要因子选股、打分排名时，用六因子模型系统筛选A股。",
       "domain": "finance",
       "installed_as": "quant-factor-screener",
       "origin": {
@@ -154,7 +154,7 @@
       "source": "file"
     },
     "finance/sector-rotation-detector": {
-      "description": "通过分析中国宏观经济指标和经济周期定位，识别A股市场行业轮动信号，判断未来6–12个月哪些行业可能跑赢或跑输大盘。当用户询问行业轮动、宏观驱动的板块配置、经济周期投资、超配或低配哪些行业、利率/通胀对行业的影响、或A股宏观投资策略时使用此技能。",
+      "description": "用户问行业轮动、超配或低配时，按宏观周期给出行业配置信号。",
       "domain": "finance",
       "installed_as": "sector-rotation-detector",
       "origin": {
