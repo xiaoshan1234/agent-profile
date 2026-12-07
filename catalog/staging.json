@@ -655,6 +655,18 @@
       "path": "staging/engineering/refactor-plan",
       "state": "scout"
     },
+    "engineering/refactor-safely": {
+      "at": "20261207T010101Z",
+      "note": "role code-assistant · score 3",
+      "origin": {
+        "note": "scout:skills-sh/tirth8205/code-review-graph/refactor-safely",
+        "type": "vendor",
+        "url": "https://github.com/tirth8205/code-review-graph",
+        "via": "skills.sh"
+      },
+      "path": "staging/engineering/refactor-safely",
+      "state": "scout"
+    },
     "engineering/software-development": {
       "at": "20261130T164731Z",
       "note": "超出一角色 10 个上限，留库待用",
