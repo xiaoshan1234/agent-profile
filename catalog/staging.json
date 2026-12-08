@@ -723,6 +723,18 @@
       "path": "staging/finance/budget-expense-tracker",
       "state": "scout"
     },
+    "finance/dcf-model": {
+      "at": "20261208T011845Z",
+      "note": "role finance-assistant · score 3",
+      "origin": {
+        "note": "scout:official/finance/dcf-model",
+        "type": "vendor",
+        "url": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/finance",
+        "via": "official"
+      },
+      "path": "staging/finance/dcf-model",
+      "state": "scout"
+    },
     "finance/dividend-growth-pullback-screener": {
       "at": "20261130T163504Z",
       "note": "未挂载：等有角色需要时 promote",
@@ -1002,6 +1014,18 @@
       },
       "path": "staging/health/fitness-encyclopedia",
       "state": "curated"
+    },
+    "health/fitness-nutrition": {
+      "at": "20261208T011845Z",
+      "note": "role life-assistant · score 3",
+      "origin": {
+        "note": "scout:official/health/fitness-nutrition",
+        "type": "vendor",
+        "url": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/health",
+        "via": "official"
+      },
+      "path": "staging/health/fitness-nutrition",
+      "state": "scout"
     },
     "health/fitness-training-engineering": {
       "at": "20261130T163504Z",
