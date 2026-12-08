@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -109,32 +110,64 @@ def hermes_search(query: str, limit: int, timeout: int = 180) -> List[Dict[str, 
     return [item for item in data if isinstance(item, dict) and item.get("identifier")]
 
 
+class FetchError(RuntimeError):
+    """A candidate's content could not be retrieved; the message says why."""
+
+
 def http_get(url: str, timeout: int = 60) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "agent-profile-role-scout"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.read()
 
 
-def fetch_github_skill(owner: str, repo: str, wanted: str, hints: List[str], dest: Path, ref: str = "main") -> Optional[Path]:
+def http_error_detail(exc: urllib.error.HTTPError) -> str:
+    """Readable reason for a registry error, e.g. ClawHub's AMBIGUOUS_SKILL_SLUG."""
+    try:
+        body = json.loads(exc.read() or b"{}")
+    except (ValueError, OSError):
+        return f"HTTP {exc.code}"
+    if isinstance(body, dict) and body.get("code") == "AMBIGUOUS_SKILL_SLUG":
+        owners = [str(m.get("ref") or m.get("ownerHandle")) for m in body.get("matches", [])[:3]]
+        return "ClawHub 同名多源，需 @owner 指定（" + "、".join(owners) + "）"
+    message = body.get("message") if isinstance(body, dict) else None
+    return f"HTTP {exc.code}" + (f" {message}" if message else "")
+
+
+def optional_skills_root() -> Optional[Path]:
+    """Directory holding Hermes's official optional skills (not seeded into profiles)."""
+    candidates = []
+    env = os.environ.get("HERMES_OPTIONAL_SKILLS")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(Path.home() / ".hermes" / "hermes-agent" / "optional-skills")
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
+def fetch_github_skill(owner: str, repo: str, wanted: str, hints: List[str], dest: Path, ref: str = "main") -> Path:
     """Download one GitHub repo snapshot and return the skill directory inside it."""
     archive = dest / "repo.zip"
     if not archive.exists():
+        url = f"https://codeload.github.com/{owner}/{repo}/zip/{urllib.parse.quote(ref, safe='')}"
         try:
-            archive.write_bytes(http_get(f"https://codeload.github.com/{owner}/{repo}/zip/{urllib.parse.quote(ref, safe='')}", timeout=180))
+            archive.write_bytes(http_get(url, timeout=180))
+        except urllib.error.HTTPError as exc:
+            raise FetchError(f"GitHub {owner}/{repo}@{ref} {http_error_detail(exc)}") from exc
         except OSError as exc:
-            print(f"warn: github {owner}/{repo}@{ref} download failed: {exc}", file=sys.stderr)
-            return None
+            raise FetchError(f"GitHub {owner}/{repo}@{ref} 下载失败：{exc}") from exc
     extract = dest / "repo"
     if not extract.exists():
         extract.mkdir(parents=True, exist_ok=True)
         try:
             with zipfile.ZipFile(archive) as bundle:
                 bundle.extractall(extract)
-        except zipfile.BadZipFile:
-            return None
+        except zipfile.BadZipFile as exc:
+            raise FetchError(f"GitHub {owner}/{repo} 压缩包损坏") from exc
     roots = [p for p in extract.iterdir() if p.is_dir()]
     if not roots:
-        return None
+        raise FetchError(f"GitHub {owner}/{repo} 压缩包为空")
     base = roots[0]
     candidates: List[Path] = []
     for skill_md in base.rglob("SKILL.md"):
@@ -144,18 +177,34 @@ def fetch_github_skill(owner: str, repo: str, wanted: str, hints: List[str], des
             return directory
         if norm(directory.name) == norm(wanted):
             candidates.append(directory)
-    return sorted(candidates, key=lambda p: len(p.parts))[0] if candidates else None
+    if not candidates:
+        raise FetchError(f"{owner}/{repo} 中找不到 {wanted}")
+    return sorted(candidates, key=lambda p: len(p.parts))[0]
 
 
-def fetch_clawhub_skill(slug: str, dest: Path) -> Optional[Path]:
+def fetch_official_skill(category: str, parts: List[str], dest: Path) -> Path:
+    """Copy an official optional skill out of the Hermes checkout."""
+    root = optional_skills_root()
+    if root is None:
+        raise FetchError("找不到 Hermes official 技能目录（~/.hermes/hermes-agent/optional-skills）")
+    source = root.joinpath(category, *parts)
+    if not (source / "SKILL.md").is_file():
+        raise FetchError(f"官方仓库无 {category}/{'/'.join(parts)}")
+    target = dest / "official"
+    shutil.copytree(source, target, ignore=shutil.ignore_patterns(*COPY_IGNORE))
+    return target
+
+
+def fetch_clawhub_skill(slug: str, dest: Path) -> Path:
     try:
         meta = json.loads(http_get(f"{CLAWHUB_API}/skills/{urllib.parse.quote(slug)}"))
+    except urllib.error.HTTPError as exc:
+        raise FetchError(http_error_detail(exc)) from exc
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"warn: clawhub {slug} metadata failed: {exc}", file=sys.stderr)
-        return None
+        raise FetchError(f"ClawHub {slug} 元数据失败：{exc}") from exc
     version = (meta.get("latestVersion") or {}).get("version")
     if not version:
-        return None
+        raise FetchError(f"ClawHub {slug} 无可用版本")
     owner = (meta.get("owner") or {}).get("handle") or (slug.split("/")[0] if "/" in slug else None)
     params = {"slug": slug.split("/")[-1], "version": version}
     if owner:
@@ -166,10 +215,13 @@ def fetch_clawhub_skill(slug: str, dest: Path) -> Optional[Path]:
         archive.write_bytes(http_get(url, timeout=120))
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(dest / "files")
+    except urllib.error.HTTPError as exc:
+        raise FetchError(f"ClawHub {slug} 下载失败：{http_error_detail(exc)}") from exc
     except (OSError, zipfile.BadZipFile) as exc:
-        print(f"warn: clawhub {slug} download failed: {exc}", file=sys.stderr)
-        return None
-    return dest / "files" if (dest / "files" / "SKILL.md").is_file() else None
+        raise FetchError(f"ClawHub {slug} 下载失败：{exc}") from exc
+    if not (dest / "files" / "SKILL.md").is_file():
+        raise FetchError(f"ClawHub {slug} 包内无 SKILL.md")
+    return dest / "files"
 
 
 JUNK_DESCRIPTIONS = {">", ">-", "|", "|-", '">"', "'|'", '">-"', '"<"', "", '""', "''", "n/a", "tbd", "todo"}
@@ -273,6 +325,8 @@ def plan_import(candidate: Dict[str, Any], preferred_name: str) -> Tuple[str, Di
     if source.startswith("clawhub") or (("/" not in identifier and not source.startswith("skill")) and source not in {"github", "skills.sh", "official"}):
         return "clawhub", {"slug": identifier.lstrip("@")}
     parts = [p for p in identifier.split("/") if p]
+    if source == "official" and identifier.startswith("official/") and len(parts) >= 3:
+        return "official", {"category": parts[1], "parts": parts[2:], "identifier": identifier}
     if identifier.startswith("skills-sh/") and len(parts) >= 4:
         return "github", {"owner": parts[1], "repo": parts[2], "name": preferred_name,
                           "hints": [[*parts[3:-1], parts[-1]], ["skills", parts[-1]], [parts[-1]]]}
@@ -388,17 +442,30 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         with tempfile.TemporaryDirectory(prefix="scout-") as temp_name:
             temp = Path(temp_name)
-            if kind == "clawhub":
-                staged = fetch_clawhub_skill(detail["slug"], temp)
-                origin_url = f"https://clawhub.ai/skills/{detail['slug']}"
-            else:
-                staged = None
-                for hint in detail.get("hints", []):
-                    staged = fetch_github_skill(detail["owner"], detail["repo"], detail["name"], list(hint), temp, args.ref)
-                    if staged:
-                        break
-                origin_url = f"https://github.com/{detail['owner']}/{detail['repo']}"
-            if not staged:
+            try:
+                if kind == "clawhub":
+                    staged = fetch_clawhub_skill(detail["slug"], temp)
+                    origin_url = f"https://clawhub.ai/skills/{detail['slug']}"
+                elif kind == "official":
+                    staged = fetch_official_skill(detail["category"], list(detail["parts"]), temp)
+                    origin_url = f"https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/{detail['category']}"
+                else:
+                    staged = None
+                    last_error: Optional[FetchError] = None
+                    for hint in detail.get("hints", []):
+                        try:
+                            staged = fetch_github_skill(detail["owner"], detail["repo"], detail["name"], list(hint), temp, args.ref)
+                            break
+                        except FetchError as exc:
+                            last_error = exc
+                    origin_url = f"https://github.com/{detail['owner']}/{detail['repo']}"
+                    if staged is None and last_error is not None:
+                        raise last_error
+            except FetchError as exc:
+                outcome.update(decision="skipped", note=str(exc)[:160])
+                results.append(outcome)
+                continue
+            if staged is None:  # every branch above either returns a path or raises FetchError
                 outcome.update(decision="skipped", note="内容拉取失败")
                 results.append(outcome)
                 continue

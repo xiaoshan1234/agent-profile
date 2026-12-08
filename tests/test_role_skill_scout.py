@@ -59,6 +59,11 @@ class ScoutPlanTests(unittest.TestCase):
         self.assertEqual(kind, "clawhub")
         self.assertEqual(detail["slug"], "ielts-speaking-mock-exam")
 
+    def test_official_identifier_maps_to_optional_skill_path(self):
+        kind, detail = plan_import({"identifier": "official/finance/dcf-model", "source": "official"}, "dcf-model")
+        self.assertEqual(kind, "official")
+        self.assertEqual((detail["category"], detail["parts"]), ("finance", ["dcf-model"]))
+
     def test_unusable_identifier_is_reported(self):
         kind, _ = plan_import({"identifier": "owner/repo-without-skill-path", "source": "weird-registry"}, "x")
         self.assertEqual(kind, "unknown")
