@@ -187,7 +187,7 @@
       "source": "file"
     },
     "finance/undervalued-stock-screener": {
-      "description": "扫描A股市场，筛选基本面强劲但市值被低估的上市公司。当用户询问低估值股票、价值投资筛选、A股便宜股票、低PE或低PB公司、基本面强但被低估的公司、或要求运行估值筛选器时使用此技能。",
+      "description": "扫描A股低估值股票：低PE/PB、高ROE、正现金流。",
       "domain": "finance",
       "installed_as": "undervalued-stock-screener",
       "origin": {
@@ -320,7 +320,7 @@
       "source": "file"
     },
     "shared/kanban": {
-      "description": "Multi-agent Kanban workflow: orchestrator decomposition playbook and worker pitfalls/patterns. For orchestrator profiles use the orchestrator guide; for worker profiles use the worker guide.",
+      "description": "Multi-agent Kanban: orchestrator and worker playbooks.",
       "domain": "shared",
       "installed_as": "kanban",
       "origin": {

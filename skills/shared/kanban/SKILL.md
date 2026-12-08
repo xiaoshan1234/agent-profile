@@ -1,6 +1,6 @@
 ---
 name: kanban
-description: "Multi-agent Kanban workflow: orchestrator decomposition playbook and worker pitfalls/patterns. For orchestrator profiles use the orchestrator guide; for worker profiles use the worker guide."
+description: "Multi-agent Kanban: orchestrator and worker playbooks."
 version: 1.0.0
 platforms: [linux, macos, windows]
 environments: [kanban]
